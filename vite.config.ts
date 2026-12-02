@@ -5,13 +5,31 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const base = process.env.VITE_BASE_PATH || '/';
+
   return {
+    // Use /<repo>/ for GitHub project pages and / for a custom domain.
+    base,
     plugins: [
+      {
+        name: 'base-prefix-artwork-assets',
+        enforce: 'pre',
+        transform(source, id) {
+          if (!id.replaceAll('\\\\', '/').endsWith('/src/data/artworks.ts')) {
+            return null;
+          }
+
+          // These image URLs are kept as strings in artworks.ts rather than
+          // imported, so add Vite's configured base URL for project pages.
+          return source.replace(
+            /imageUrl:\s*"\\/src\\/assets\\/images\\/([^"]+)"/g,
+            'imageUrl: import.meta.env.BASE_URL + "src/assets/images/$1"',
+          );
+        },
+      },
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets into dist/ so the base-prefixed artwork URLs resolve.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
