@@ -28,7 +28,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "142.5 × 84.0 cm",
     accessionNo: "ACC. 1887.09.24",
     provenance: "Acquired from the Estate of the 4th Earl of Sussex; Royal Society of Polyethylene Duellists Collection",
-    imageUrl: "/src/assets/images/victorian_noodle_duel_1796189070724.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/victorian_noodle_duel_1796189070724.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "Regarded by contemporary critics as the pinnacle of late-Victorian academic absurdism. Two aristocrats, clad in formal morning dress and silk top hats, resolve a dispute over disputed croquet boundaries using standard-issue hollow cyan and yellow polyethylene cylinders. Note the severe, uncompromising resolve etched into Abernathy's jaw, and the stoic reserve of the seconds observing from the gravel promenade.",
     details: [
@@ -49,7 +49,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "175.0 × 98.0 cm",
     accessionNo: "ACC. 1888.05.14",
     provenance: "Surrendered to the Royal Society Board of Adjudication",
-    imageUrl: "/src/assets/images/overly_long_cylinder_cheater_1796193389817.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/overly_long_cylinder_cheater_1796193389817.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "A notorious infraction of Article I. Lord Sterling appeared upon the Hampshire turf bearing a closed-cell polyethylene cylinder measuring a scandalous nine linear feet—exceeding the strict six-foot statutory ceiling. Presiding seconds are captured mid-gasp, deploying brass measuring tapes in sheer disbelief, while the honorable opponent stands with arms crossed in unyielding disdain.",
     details: [
@@ -70,7 +70,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "180.0 × 95.0 cm",
     accessionNo: "ACC. 1889.03.22",
     provenance: "Private collection of the Sterling Family Trust",
-    imageUrl: "/src/assets/images/simultaneous_dual_duel_1796193389605.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/simultaneous_dual_duel_1796193389605.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "An astonishing demonstration of consummate dueling virtuosity. Finding himself simultaneously challenged by two separate gentlemen over conflicting membership matters at the Carlton Club, Sir Reginald steadfastly refused to schedule consecutive appointments. Wielding a single, unadulterated polyethylene cylinder with ambidextrous grace, he parries an assault to his left while riposting toward his right.",
     details: [
@@ -91,7 +91,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "172.0 × 96.0 cm",
     accessionNo: "ACC. 1888.09.11",
     provenance: "Mayfair Society Historical Archive",
-    imageUrl: "/src/assets/images/bifurcated_cylinder_scandal_1796193389907.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/bifurcated_cylinder_scandal_1796193389907.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "A masterpiece of dramatic tension capturing an unmitigated breach of sporting ethics. Mid-way through a polite indoor salon engagement, one duelist's primary yellow closed-cell cylinder split cleanly down the seam into two independent shafts—a structural impossibility under standard polymer physics. The umpire stares in horror while onlookers draw back in profound aristocratic shock.",
     details: [
@@ -112,7 +112,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "168.0 × 94.5 cm",
     accessionNo: "ACC. 1888.07.19",
     provenance: "Surrendered under judicial decree to the Royal Court of Chivalry",
-    imageUrl: "/src/assets/images/noodle_cheater_duel_1796192291190.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/noodle_cheater_duel_1796192291190.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "The most scandalous confrontation in Victorian dueling history. During a foggy morning encounter in Surrey, Lord Sterling's yellow closed-cell cylinder ruptured mid-thrust, laying bare a solid weighted English oak walking cane concealed within the hollow core. The opposing duelist stands in breathless horror, while the seconds drop their gold pocket watches in utter disbelief.",
     details: [
@@ -133,7 +133,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "185.0 × 104.0 cm",
     accessionNo: "ACC. 1888.11.05",
     provenance: "Commissioned by the Aldermen of the City of London; Guildhall Archive",
-    imageUrl: "/src/assets/images/freeforall_melee_duel_1796192292739.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/freeforall_melee_duel_1796192292739.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "A tour-de-force of kinetic Victorian farce. With the dome of St. Paul's Cathedral rising in the background, a dozen distinguished gentlemen in wool frock coats and checked trousers engage in an anarchic multi-directional polyethylene brawl. Top hats tumble through the air, mustachios bristle with laughter, and bright cyan, magenta, and orange cylinders bend into chaotic arcs.",
     details: [
@@ -154,7 +154,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "172.0 × 96.0 cm",
     accessionNo: "ACC. 1887.12.01",
     provenance: "Bequest of the Master of the Armoury; Royal Heritage Collection",
-    imageUrl: "/src/assets/images/armory_foam_arsenal_1796192293095.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/armory_foam_arsenal_1796192293095.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "A breathtaking glimpse into the official sanctuary of Victorian non-lethal honor. Between antique Milanese plate armor and medieval halberds, rich mahogany racks and crimson velvet pedestals hold hundreds of high-grade closed-cell cylinders in every conceivable hue. A roaring hearth reflects off polished floorboards, illuminating the brass heraldic plaque: 'POLYETHYLENE ARMORY 1887'.",
     details: [
@@ -175,7 +175,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "170.0 × 95.0 cm",
     accessionNo: "ACC. 1888.04.14",
     provenance: "Birmingham Industrial Guild Permanent Archive",
-    imageUrl: "/src/assets/images/workshop_artisan_craft_1796192293939.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/workshop_artisan_craft_1796192293939.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "A fascinating documentation of 19th-century industrial ingenuity. Victorian craftsmen in bowler hats and leather aprons operate steam-driven cutting presses and brass calipers, shaping raw extruded polymer into calibrated duel-grade cylinders. Large technical schematics on the brick wall illustrate the patented hollow-core air-displacement mechanism that produces the signature resonant thwack.",
     details: [
@@ -196,7 +196,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "84.0 × 112.5 cm",
     accessionNo: "ACC. 1889.09.28",
     provenance: "Guild of Extruded Armorers, London",
-    imageUrl: "/src/assets/images/portrait_master_armorer_1796192294143.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_master_armorer_1796192294143.jpg",
     aspectRatio: "3 / 4",
     curatorNote: "A portrait of profound craftsmanship and dignity. Sir Ebenezer Cross, sporting spectacles and magnificent mutton-chops, sits beside his workshop cabinet holding a brass vernier caliper and a freshly turned cyan polyethylene rapier. His weathered leather apron and stern gaze reflect forty years dedicated to the honorable standardization of recreational flotation dueling.",
     details: [
@@ -217,7 +217,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "82.5 × 110.0 cm",
     accessionNo: "ACC. 1889.10.12",
     provenance: "Estate of the Dowager Countess of Southampton",
-    imageUrl: "/src/assets/images/portrait_champion_lady_1796192294334.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_champion_lady_1796192294334.jpg",
     aspectRatio: "3 / 4",
     curatorNote: "An arresting portrait of aristocratic athletic elegance. Lady Genevieve Vance, dressed in a military-frogged emerald velvet riding habit and netted pillbox hat, holds a vibrant hot-pink closed-cell cylinder poised in flawless en garde salute. Revered as the undefeated champion of the Southern Counties, she was renowned for her rapid-fire counter-riposte.",
     details: [
@@ -238,7 +238,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "165.0 × 94.0 cm",
     accessionNo: "ACC. 1888.06.12",
     provenance: "Private Collection of the Sunningdale Horticultural Trust",
-    imageUrl: "/src/assets/images/croquet_lawn_duel_1796191696185.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/croquet_lawn_duel_1796191696185.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "Captured in radiant afternoon sunlight, this brilliant canvas depicts a gentlemanly dispute arising from an ambiguous croquet hoop clearance. Clad in navy blazers, white flannels, and straw boater hats, the combatants cross bright orange and cyan closed-cell cylinders with jovial determination while a lady observes with her parasol.",
     details: [
@@ -259,7 +259,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "135.0 × 102.0 cm",
     accessionNo: "ACC. 1889.02.08",
     provenance: "Bequest of Lord Chancellor Alistair Morley",
-    imageUrl: "/src/assets/images/morning_parlor_duel_1796191696106.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/morning_parlor_duel_1796191696106.jpg",
     aspectRatio: "4 / 3",
     curatorNote: "An exquisite interior scene set amidst Chippendale cabinets and potted ferns. Two distinguished gentlemen in velvet smoking jackets engage in a furious indoor parlor lunge with turquoise and purple closed-cell cylinders. A remarkably unbothered pug dog observes proceedings from the oriental carpet.",
     details: [
@@ -280,7 +280,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "150.0 × 88.5 cm",
     accessionNo: "ACC. 1888.12.20",
     provenance: "North Yorkshire Heritage and Archival Board",
-    imageUrl: "/src/assets/images/snowy_estate_duel_1796191696735.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/snowy_estate_duel_1796191696735.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "Painting executed during the bitter frost of December 1888. The canvas portrays two gentlemen in heavy wool overcoats and fur-lined top hats duelling amidst falling snowflakes on the stone approach of an Elizabethan manor. Breath freezes in the crisp air as neon-green and pink closed-cell cylinders clash in perfect silence.",
     details: [
@@ -301,7 +301,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "95.0 × 125.0 cm",
     accessionNo: "ACC. 1889.04.01",
     provenance: "Military and Naval Club Permanent Collection, Piccadilly",
-    imageUrl: "/src/assets/images/fencer_portrait_two_1796191696679.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/fencer_portrait_two_1796191696679.jpg",
     aspectRatio: "3 / 4",
     curatorNote: "A commanding academic portrait of Major-General Sir Reginald Sterling, KCB. Dressed in 1880s military mess dress adorned with campaign medals and gold epaulets, he bears a brilliant yellow closed-cell cylinder across his shoulder with the grave authority of a seasoned field commander.",
     details: [
@@ -322,7 +322,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "180.0 × 100.0 cm",
     accessionNo: "ACC. 1889.11.14",
     provenance: "Grosvenor House Trust Collection",
-    imageUrl: "/src/assets/images/grand_ballroom_duel_1796191696801.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/grand_ballroom_duel_1796191696801.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "The grandest exhibition match recorded in Victorian annals. Set beneath glittering crystal chandeliers in a Mayfair ballroom, two gentlemen in tailcoats parry with glowing orange and blue closed-cell cylinders before an assembly of applauding society ladies in silk ballgowns.",
     details: [
@@ -343,7 +343,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "120.0 × 90.0 cm",
     accessionNo: "ACC. 1888.08.30",
     provenance: "Bodleian Library Archival Trust, Oxford",
-    imageUrl: "/src/assets/images/bibliophile_study_duel_1796191697321.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/bibliophile_study_duel_1796191697321.jpg",
     aspectRatio: "4 / 3",
     curatorNote: "Set within a dusty university library archive, this charming canvas captures two elderly scholars settling a dispute over manuscript attribution with lime-green and pink closed-cell cylinders. One scholar calmly adjusts his spectacles mid-parry amidst towering stacks of calfskin folios.",
     details: [
@@ -364,7 +364,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "160.0 × 92.5 cm",
     accessionNo: "ACC. 1888.03.11",
     provenance: "Gift of the Reform & Carlton Joint Historical Committee",
-    imageUrl: "/src/assets/images/club_library_duel_1796190188292.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/club_library_duel_1796190188292.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "Inside the solemn, mahogany-lined library of a St. James's gentleman's club, two members engage in heated foam combat over an unreturned volume of Gibbon's Decline and Fall. One duelist lunges boldly with a boot braced atop a velvet ottoman, crossing a bright orange cylinder against a purple one before the blazing hearth.",
     details: [
@@ -385,7 +385,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "115.0 × 86.4 cm",
     accessionNo: "ACC. 1889.05.19",
     provenance: "Acquired from the Royal Botanical Archival Trust",
-    imageUrl: "/src/assets/images/conservatory_glass_duel_1796190189089.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/conservatory_glass_duel_1796190189089.jpg",
     aspectRatio: "4 / 3",
     curatorNote: "Staged under the soaring cast-iron arches and humid mists of a grand Victorian greenhouse, this composition captures two identically attired gentlemen in grey morning coats and silk top hats crossing lime-green and hot-pink closed-cell cylinders among tree ferns and orchids.",
     details: [
@@ -406,7 +406,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "155.0 × 88.0 cm",
     accessionNo: "ACC. 1888.10.04",
     provenance: "Whistler Estate Dispersal; Permanent Municipal Archive",
-    imageUrl: "/src/assets/images/rainy_bridge_duel_1796190188544.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/rainy_bridge_duel_1796190188544.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "Atmospheric and brooding, this nocturne depicts an encounter on wet Thames cobblestones under the glow of street lamps. Two caped gentlemen in top hats cross cyan and lemon-yellow closed-cell cylinders in steady rainfall. Several umbrella-bearing seconds observe from the balustrade.",
     details: [
@@ -427,7 +427,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "98.0 × 74.2 cm",
     accessionNo: "ACC. 1887.11.02",
     provenance: "Bequest of Alderman Thaddeus Finch; transferred to the National Gallery of Satire",
-    imageUrl: "/src/assets/images/gentlemen_duel_clash_1796189071211.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/gentlemen_duel_clash_1796189071211.jpg",
     aspectRatio: "4 / 3",
     curatorNote: "Demonstrating the ferocious flexural tension of the pink and lime foam rapiers in close-quarter fencing. The duelist in the brown checked waistcoat executes a high prime parry, the cylinder bending at an acute arc under the force of the strike.",
     details: [
@@ -448,7 +448,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "72.4 × 96.5 cm",
     accessionNo: "ACC. 1888.01.15",
     provenance: "Private collection of the Vance Family, Wiltshire; on permanent archival loan",
-    imageUrl: "/src/assets/images/fencer_study_portrait_1796189070582.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/fencer_study_portrait_1796189070582.jpg",
     aspectRatio: "3 / 4",
     curatorNote: "A masterclass in deadpan aristocratic solemnity. Sir Percival Vance adjusts his monocle while critically scrutinizing the cut rim and buoyancy grade of an incandescent orange closed-cell cylinder. The artist renders the porous cellular texture of the polymer with the exact same reverent brushstrokes usually reserved for damascened Toledo steel.",
     details: [
