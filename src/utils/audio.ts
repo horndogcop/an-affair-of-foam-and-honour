@@ -1,0 +1,292 @@
+/**
+ * Web Audio API synthesizer for Victorian polyethylene dueling soundscapes.
+ * Crafted with rich acoustic resonance, referee horns, applause, and parry clashes.
+ */
+
+let audioCtx: AudioContext | null = null;
+
+function getAudioContext(): AudioContext | null {
+  if (typeof window === "undefined") return null;
+  if (!audioCtx) {
+    const AudioContextClass =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (AudioContextClass) {
+      audioCtx = new AudioContextClass();
+    }
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+/**
+ * Resonant hollow acoustic thwack of closed-cell polyethylene.
+ */
+export function playFoamThwack() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(135, now);
+  osc.frequency.exponentialRampToValueAtTime(42, now + 0.16);
+
+  gain.gain.setValueAtTime(0.6, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(now);
+  osc.stop(now + 0.18);
+
+  const bufferSize = Math.floor(ctx.sampleRate * 0.05);
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.012));
+  }
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = 500;
+
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(0.35, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.005, now + 0.05);
+
+  noise.connect(filter);
+  filter.connect(noiseGain);
+  noiseGain.connect(ctx.destination);
+
+  noise.start(now);
+  noise.stop(now + 0.06);
+}
+
+/**
+ * Deep muffled, cushioned thud of silk stovepipe top hat struck by foil.
+ */
+export function playMuffledHatThud() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(100, now);
+  osc.frequency.exponentialRampToValueAtTime(30, now + 0.22);
+
+  gain.gain.setValueAtTime(0.65, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(now);
+  osc.stop(now + 0.24);
+
+  const sub = ctx.createOscillator();
+  const subGain = ctx.createGain();
+  sub.type = "sine";
+  sub.frequency.setValueAtTime(70, now + 0.02);
+  sub.frequency.exponentialRampToValueAtTime(22, now + 0.2);
+  subGain.gain.setValueAtTime(0.45, now + 0.02);
+  subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+
+  sub.connect(subGain);
+  subGain.connect(ctx.destination);
+  sub.start(now + 0.02);
+  sub.stop(now + 0.22);
+}
+
+/**
+ * Clean airy whoosh of a polyethylene cylinder swung through the air.
+ */
+export function playFencingSwoosh() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const bufferSize = Math.floor(ctx.sampleRate * 0.2);
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(260, now);
+  filter.frequency.exponentialRampToValueAtTime(850, now + 0.09);
+  filter.frequency.exponentialRampToValueAtTime(240, now + 0.2);
+  filter.Q.value = 2.5;
+
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.01, now);
+  gain.gain.linearRampToValueAtTime(0.4, now + 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  noise.start(now);
+  noise.stop(now + 0.21);
+}
+
+/**
+ * Gentle warm flex wobble of bent polymer cylinder.
+ */
+export function playSpringyWobble() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = "sine";
+  const lfo = ctx.createOscillator();
+  const lfoGain = ctx.createGain();
+
+  lfo.frequency.setValueAtTime(10, now);
+  lfoGain.gain.setValueAtTime(25, now);
+
+  lfo.connect(osc.frequency);
+  osc.frequency.setValueAtTime(170, now);
+  osc.frequency.exponentialRampToValueAtTime(115, now + 0.35);
+
+  gain.gain.setValueAtTime(0.3, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  lfo.start(now);
+  osc.start(now);
+
+  lfo.stop(now + 0.36);
+  osc.stop(now + 0.36);
+}
+
+/**
+ * Polite gentleman's salute: two soft, dignified leather-gloved taps.
+ */
+export function playGentlemanSaluteTap() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const playSingleTap = (delay: number) => {
+    const now = ctx.currentTime + delay;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(120, now);
+    osc.frequency.exponentialRampToValueAtTime(48, now + 0.1);
+
+    gain.gain.setValueAtTime(0.38, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.12);
+  };
+
+  playSingleTap(0);
+  playSingleTap(0.18);
+}
+
+/**
+ * Official Umpire Whistle (brass referee summons).
+ */
+export function playUmpireWhistle() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(1850, now);
+  osc.frequency.setValueAtTime(1920, now + 0.12);
+  osc.frequency.setValueAtTime(1850, now + 0.25);
+
+  gain.gain.setValueAtTime(0.25, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(now);
+  osc.stop(now + 0.48);
+}
+
+/**
+ * Spectator Polite Applause (warm filtered rustle).
+ */
+export function playSpectatorApplause() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const duration = 0.6;
+  const bufferSize = Math.floor(ctx.sampleRate * duration);
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    const t = i / ctx.sampleRate;
+    const envelope = Math.sin((t / duration) * Math.PI) * (0.8 + Math.random() * 0.4);
+    data[i] = (Math.random() * 2 - 1) * envelope;
+  }
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.value = 1800;
+  filter.Q.value = 1.2;
+
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.01, now);
+  gain.gain.linearRampToValueAtTime(0.25, now + 0.15);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  noise.start(now);
+  noise.stop(now + duration + 0.05);
+}
+
+/**
+ * Sharp Polyethylene Parry Clash (double impact).
+ */
+export function playParryClash() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  playFoamThwack();
+  setTimeout(() => playFoamThwack(), 80);
+}
