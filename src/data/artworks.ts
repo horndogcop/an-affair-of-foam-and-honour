@@ -588,7 +588,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "120.0 × 90.0 cm",
     accessionNo: "ACC. 1888.08.30",
     provenance: "Bodleian Library Archival Trust, Oxford",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/bibliophile_study_duel_1796191697321.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/bibliophile_study_duel_frameless.jpg",
     aspectRatio: "4 / 3",
     curatorNote: "Set within a dusty university library archive, this charming canvas captures two elderly scholars settling a dispute over manuscript attribution with lime-green and pink closed-cell cylinders. One scholar calmly adjusts his spectacles mid-parry amidst towering stacks of calfskin folios.",
     details: [
