@@ -35,7 +35,7 @@ export const ROLL_OF_INFAMY: DisgracedVillain[] = [
     dateStruckOff: "29 June 1888",
     articleViolated: "Article V (Axial Core Adulteration & Metallic Ballast)",
     transgression:
-      "Split open a regulation canary-yellow cylinder during a pre-bout library inspection to expose a weighted solid English oak walking cane shaft with no handle.",
+      "Split open a regulation canary-yellow cylinder during a pre-bout library inspection to expose a weighted solid English oak walking cane shaft.",
     sentence:
       "Immediate expulsion from the Carlton and Reform Clubs; forfeiture of all family silverware heraldry.",
     currentWhereabouts:
@@ -89,7 +89,7 @@ export const ROLL_OF_INFAMY: DisgracedVillain[] = [
     currentWhereabouts:
       "Residing under surveillance in Brighton, permitted only solid wooden walking sticks.",
     sawingRecord:
-      "Punctured with a silver hatpin by the Chief Steward and halved lengthwise on the pebble beach.",
+      "Punctured with a silver hatpin by the Chief Steward and halved on the pebble beach.",
     status: "Exiled",
   },
   {

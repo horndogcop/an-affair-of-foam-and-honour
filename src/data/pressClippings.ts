@@ -71,7 +71,7 @@ export const PRESS_CLIPPINGS: PressClipping[] = [
       "Lord Julian Sterling's Yellow Cylinder Ruptures Mid-Thrust to Expose Thirty-Six Inches of Solid English Oak Heartwood; Pocket Watches Smashed in Horror",
     dateline: "GUILDFORD, SURREY, THURSDAY.—",
     leadColumn: [
-      "A pall of unspeakable shame has descended upon the British peerage following yesterday's dawn encounter between Lord Julian Sterling and Baron Christopher Woodhouse. Upon the fourteenth exchange, Lord Sterling's regulation canary-yellow shaft split lengthwise, laying bare a weighted oak walking cane concealed within the axial core.",
+      "A pall of unspeakable shame has descended upon the British peerage following yesterday's dawn encounter between Lord Julian Sterling and Baron Christopher Woodhouse. Upon the fourteenth exchange, Lord Sterling's regulation canary-yellow shaft split open, laying bare a weighted oak walking cane concealed within the axial core.",
       "Presiding seconds gasped aloud; Dr. Preece dropped his gold hunter watch upon the gravel path in sheer moral revulsion. Baron Woodhouse, though struck squarely upon the ribs, remained upright through sheer aristocratic breeding.",
     ],
     secondColumn: [
