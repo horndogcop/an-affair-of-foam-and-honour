@@ -33,7 +33,7 @@ export function GalleryGrid({
           <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#a89d8d] font-sans mb-2">
             <span>Catalogue Raisonné</span>
             <span aria-hidden="true">·</span>
-            <span>18 Masterworks (1887–1889)</span>
+            <span>{artworks.length} Masterworks (1887–1889)</span>
             <span aria-hidden="true">·</span>
             <span>4MP+ Fine Restoration</span>
           </div>
@@ -42,7 +42,7 @@ export function GalleryGrid({
           </h2>
         </div>
         <p className="text-xs sm:text-sm font-serif italic text-[#a89d8d] max-w-md">
-          Featuring classical dawn encounters, the notorious concealed-cane scandal, the 10-person London free-for-all, academic armories, and steam workshops.
+          Featuring classical dawn encounters, academic portraits, the Ludgate Circus melee, Birmingham steam workshops, and all ten court-adjudicated cheating scandals.
         </p>
       </div>
 
@@ -66,7 +66,7 @@ export function GalleryGrid({
               : "text-[#a89d8d] hover:text-[#f3ece0]"
           }`}
         >
-          Duels &amp; Melees
+          Duels &amp; Melees ({artworks.filter((a) => a.category === "duel").length})
         </button>
         <button
           onClick={() => setSelectedCategory("portrait")}
@@ -76,7 +76,7 @@ export function GalleryGrid({
               : "text-[#a89d8d] hover:text-[#f3ece0]"
           }`}
         >
-          Academic Portraits
+          Academic Portraits ({artworks.filter((a) => a.category === "portrait").length})
         </button>
         <button
           onClick={() => setSelectedCategory("institution")}
@@ -86,7 +86,7 @@ export function GalleryGrid({
               : "text-[#a89d8d] hover:text-[#f3ece0]"
           }`}
         >
-          Armory &amp; Steam Workshop
+          Armory &amp; Workshops ({artworks.filter((a) => a.category === "institution").length})
         </button>
         <button
           onClick={() => setSelectedCategory("scandal")}
@@ -96,7 +96,7 @@ export function GalleryGrid({
               : "text-[#a89d8d] hover:text-[#f3ece0]"
           }`}
         >
-          The Cheater Scandal
+          The Cheating Scandals ({artworks.filter((a) => a.category === "scandal").length})
         </button>
       </div>
 
