@@ -156,7 +156,68 @@ export function GovernanceSection() {
             </span>
           </div>
 
-          <div className="mt-4 overflow-x-auto">
+          {/* Mobile View: Section Cards with Status Background Tint & Border Highlighting (< md) */}
+          <div className="mt-4 space-y-3 md:hidden">
+            {PROVINCIAL_LODGES.map((row) => {
+              const statusStyles =
+                row.status === "Chartered"
+                  ? "bg-[#151c13] border-l-4 border-l-[#5d8a45] border-y border-r border-[#263320]"
+                  : row.status === "Provisional"
+                  ? "bg-[#1c1810] border-l-4 border-l-[#c5a059] border-y border-r border-[#3a301e]"
+                  : "bg-[#201210] border-l-4 border-l-[#a62b21] border-y border-r border-[#42201c]";
+
+              const statusBadgeStyles =
+                row.status === "Chartered"
+                  ? "text-[#a7c98f] bg-[#1f261b]"
+                  : row.status === "Provisional"
+                  ? "text-[#e0c079] bg-[#2b2415]"
+                  : "text-[#e08b79] bg-[#331915]";
+
+              return (
+                <div key={row.lodge} className={`p-4 rounded-xs transition-colors ${statusStyles}`}>
+                  <div className="flex items-start justify-between gap-2">
+                    <h4 className="font-serif text-[#f3ece0] font-medium text-sm leading-snug">
+                      {row.lodge}
+                    </h4>
+                    <span className={`px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-xs shrink-0 ${statusBadgeStyles}`}>
+                      {row.status}
+                    </span>
+                  </div>
+
+                  <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs border-t border-white/5 pt-2">
+                    <div>
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#786b59] block">
+                        Official Seat
+                      </span>
+                      <span className="text-[#c5baa7] font-serif text-xs">
+                        {row.seat}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#786b59] block">
+                        Presiding Warden
+                      </span>
+                      <span className="font-mono text-[11px] text-[#c5a059]">
+                        {row.warden}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-2 text-xs">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#786b59] block">
+                      Jurisdictional Specialty
+                    </span>
+                    <p className="text-[#a89d8d] font-serif text-xs mt-0.5 leading-relaxed">
+                      {row.specialty}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop/Tablet View: Archival Table (hidden below md) */}
+          <div className="mt-4 overflow-x-auto hidden md:block">
             <table className="w-full text-left border-collapse text-xs font-sans">
               <thead>
                 <tr className="border-b border-[#26201a] text-[10px] uppercase tracking-wider text-[#786b59]">
