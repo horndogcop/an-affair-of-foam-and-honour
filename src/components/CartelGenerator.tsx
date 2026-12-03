@@ -108,6 +108,11 @@ export function CartelGenerator() {
   const [dateTime, setDateTime] = useState("1887-10-14T06:00");
   const [phraseVariant, setPhraseVariant] = useState(0);
   const [exported, setExported] = useState(false);
+  const [isTouchDevice] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches
+  );
+  const [yearInput, setYearInput] = useState("1887");
+  const [dayInput, setDayInput] = useState("14");
 
   const selectedModel =
     SPORT_MODELS.find((m) => m.modelName === modelName) || SPORT_MODELS[0];
@@ -128,6 +133,8 @@ export function CartelGenerator() {
     const mins = ["00", "15", "30", "45"];
     const hr = hours[Math.floor(Math.random() * hours.length)];
     const mn = mins[Math.floor(Math.random() * mins.length)];
+    setYearInput(yr);
+    setDayInput(dy);
     setDateTime(`${yr}-${mo}-${dy}T${hr}:${mn}`);
     setPhraseVariant((prev) => (prev + 1 + Math.floor(Math.random() * 3)) % 4);
   };
@@ -348,37 +355,127 @@ export function CartelGenerator() {
             </select>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block uppercase tracking-wider text-[#a89d8d] mb-1.5 font-semibold">
-                Authorized Cylinder
-              </label>
-              <select
-                value={modelName}
-                onChange={(e) => setModelName(e.target.value)}
-                className="w-full bg-[#141210] border border-[#383127] text-[#f3ece0] p-2.5 rounded-xs font-serif text-sm focus:border-[#c5a059] outline-none"
-              >
-                {SPORT_MODELS.map((m) => (
-                  <option key={m.modelName} value={m.modelName}>
-                    {m.modelName}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block uppercase tracking-wider text-[#a89d8d] mb-1.5 font-semibold">
-                Appointed Date &amp; Hour
-              </label>
-              <input
-                type="datetime-local"
-                value={dateTime}
-                onChange={(e) => {
-                  setDateTime(e.target.value);
-                  setPhraseVariant((prev) => (prev + 1) % 4);
-                }}
-                className="w-full bg-[#141210] border border-[#383127] text-[#f3ece0] p-2.5 rounded-xs font-mono text-xs focus:border-[#c5a059] outline-none [color-scheme:dark]"
-              />
-            </div>
+          <div>
+            <label className="block uppercase tracking-wider text-[#a89d8d] mb-1.5 font-semibold">
+              Authorized Cylinder
+            </label>
+            <select
+              value={modelName}
+              onChange={(e) => setModelName(e.target.value)}
+              className="w-full bg-[#141210] border border-[#383127] text-[#f3ece0] p-2.5 rounded-xs font-serif text-sm focus:border-[#c5a059] outline-none"
+            >
+              {SPORT_MODELS.map((m) => (
+                <option key={m.modelName} value={m.modelName}>
+                  {m.modelName}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block uppercase tracking-wider text-[#a89d8d] mb-1.5 font-semibold">
+              Appointed Date &amp; Hour
+            </label>
+            {isTouchDevice ? (
+              <div className="grid grid-cols-4 gap-2">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  aria-label="Year"
+                  placeholder="1887"
+                  value={yearInput}
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, "");
+                    setYearInput(digits);
+                    const parsed = parseInt(digits, 10);
+                    if (!Number.isNaN(parsed) && parsed > 0) {
+                      const rest = dateTime.slice(dateTime.indexOf("-"));
+                      setDateTime(`${String(parsed).padStart(4, "0")}${rest}`);
+                      setPhraseVariant((prev) => (prev + 1) % 4);
+                    }
+                  }}
+                  className="bg-[#141210] border border-[#383127] text-[#f3ece0] p-2 rounded-xs font-mono text-xs focus:border-[#c5a059] outline-none"
+                />
+                <select
+                  aria-label="Month"
+                  value={dateTime.split("-")[1] || "10"}
+                  onChange={(e) => {
+                    const [y, , rest] = dateTime.split("-");
+                    setDateTime(`${y}-${e.target.value}-${rest}`);
+                    setPhraseVariant((prev) => (prev + 1) % 4);
+                  }}
+                  className="bg-[#141210] border border-[#383127] text-[#f3ece0] p-2 rounded-xs font-serif text-xs focus:border-[#c5a059] outline-none"
+                >
+                  {MONTHS.map((m, i) => {
+                    const val = String(i + 1).padStart(2, "0");
+                    return <option key={val} value={val}>{m.slice(0, 3)}</option>;
+                  })}
+                </select>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  aria-label="Day"
+                  placeholder="14"
+                  value={dayInput}
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, "").slice(0, 2);
+                    if (digits !== "") {
+                      const num = parseInt(digits, 10);
+                      if (num > 31) return;
+                      setDayInput(digits);
+                      if (num >= 1) {
+                        const [y, m, dayAndTime] = dateTime.split("-");
+                        const timePart = dayAndTime.slice(2);
+                        setDateTime(`${y}-${m}-${String(num).padStart(2, "0")}${timePart}`);
+                        setPhraseVariant((prev) => (prev + 1) % 4);
+                      }
+                    } else {
+                      setDayInput("");
+                    }
+                  }}
+                  className="bg-[#141210] border border-[#383127] text-[#f3ece0] p-2 rounded-xs font-mono text-xs focus:border-[#c5a059] outline-none"
+                />
+                <input
+                  type="time"
+                  aria-label="Time"
+                  value={dateTime.split("T")[1] || "06:00"}
+                  onChange={(e) => {
+                    if (!e.target.value) return;
+                    const datePart = dateTime.split("T")[0];
+                    setDateTime(`${datePart}T${e.target.value}`);
+                    setPhraseVariant((prev) => (prev + 1) % 4);
+                  }}
+                  className="bg-[#141210] border border-[#383127] text-[#f3ece0] p-2 rounded-xs font-mono text-xs focus:border-[#c5a059] outline-none [color-scheme:dark]"
+                />
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="date"
+                  aria-label="Date"
+                  value={dateTime.split("T")[0]}
+                  onChange={(e) => {
+                    if (!e.target.value) return;
+                    const timePart = dateTime.split("T")[1] || "06:00";
+                    setDateTime(`${e.target.value}T${timePart}`);
+                    setPhraseVariant((prev) => (prev + 1) % 4);
+                  }}
+                  className="bg-[#141210] border border-[#383127] text-[#f3ece0] p-2 rounded-xs font-mono text-xs focus:border-[#c5a059] outline-none [color-scheme:dark]"
+                />
+                <input
+                  type="time"
+                  aria-label="Time"
+                  value={dateTime.split("T")[1] || "06:00"}
+                  onChange={(e) => {
+                    if (!e.target.value) return;
+                    const datePart = dateTime.split("T")[0];
+                    setDateTime(`${datePart}T${e.target.value}`);
+                    setPhraseVariant((prev) => (prev + 1) % 4);
+                  }}
+                  className="bg-[#141210] border border-[#383127] text-[#f3ece0] p-2 rounded-xs font-mono text-xs focus:border-[#c5a059] outline-none [color-scheme:dark]"
+                />
+              </div>
+            )}
           </div>
 
           <button
