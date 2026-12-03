@@ -84,22 +84,22 @@ export const ARTWORKS: Artwork[] = [
   {
     id: "cane-cheater-scandal",
     title: "The Infamous Concealed Cane Scandal",
-    subtitle: "Lord Sterling's Ruptured Cylinder Exposed",
+    subtitle: "Sir Marmaduke Ashworth's Ruptured Cylinder Exposed",
     category: "scandal",
     date: "1888",
     medium: "Academic oil on linen (4.2 MP Restored)",
     dimensions: "168.0 × 94.5 cm",
-    accessionNo: "ACC. 1888.07.19",
+    accessionNo: "ACC. 1888.06.28",
     provenance: "Surrendered under judicial decree to the Royal Court of Chivalry",
     imageUrl: import.meta.env.BASE_URL + "src/assets/images/concealed_cane_noodle_1796327148550.jpg",
     aspectRatio: "16 / 9",
-    curatorNote: "During a foggy morning encounter in Surrey, Lord Sterling's yellow closed-cell cylinder ruptured mid-thrust, laying bare a solid weighted English oak walking cane concealed within the hollow core. The opposing duelist stands in breathless horror.",
+    curatorNote: "During a formal pre-bout inspection in the Carlton Club library, Sir Marmaduke Ashworth's yellow closed-cell cylinder was split open upon the baize desk, laying bare a solid weighted English oak walking cane with a brass crook concealed within the hollow core. Senior committee stewards look on in breathless horror.",
     details: [
-      { label: "Disgraced Party", value: "Lord Julian Sterling (expelled from Carlton & Reform Clubs)" },
-      { label: "Infraction", value: "Concealed 36-inch solid oak heartwood rod within closed-cell foam" },
-      { label: "Challenger", value: "Baron Christopher Woodhouse (uninjured but deeply affronted)" },
-      { label: "Seconds' Reaction", value: "Audible gasps; two pocket watches smashed on gravel" },
-      { label: "Official Penalty", value: "Lifelong prohibition from recreational water sports and tea salons" }
+      { label: "Disgraced Party", value: "Sir Marmaduke Ashworth (expelled from Carlton & Reform Clubs)" },
+      { label: "Infraction", value: "Concealed 36-inch solid oak heartwood cane within closed-cell foam" },
+      { label: "Inspecting Committee", value: "The Carlton Club Stewards of the Acoustic Caliper" },
+      { label: "Setting", value: "The Members' Reading Room, Pall Mall, London" },
+      { label: "Official Penalty", value: "Public bisection of the offending shaft and lifelong club banishment" }
     ]
   },
   {
