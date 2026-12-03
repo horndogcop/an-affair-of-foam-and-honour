@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { PRESS_CLIPPINGS, PressClipping } from "../data/pressClippings";
-import { playArchivePaperRustle } from "../utils/audio";
+import { playNewspaperPageTurn } from "../utils/audio";
 import { Newspaper, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 
 export function PressClippingsGallery() {
@@ -8,7 +8,7 @@ export function PressClippingsGallery() {
   const current: PressClipping = PRESS_CLIPPINGS[selectedIndex];
 
   const handleSelect = (idx: number) => {
-    playArchivePaperRustle(0);
+    playNewspaperPageTurn(0);
     setSelectedIndex((idx + PRESS_CLIPPINGS.length) % PRESS_CLIPPINGS.length);
   };
 

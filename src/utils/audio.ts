@@ -480,3 +480,71 @@ export function playBookPageTurn(delay = 0) {
   settleOsc.stop(now + 0.28);
 }
 
+/**
+ * Broadsheet newspaper page turn: crisp high-frequency newsprint crinkle and fold snap.
+ */
+export function playNewspaperPageTurn(delay = 0) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime + delay;
+
+  // Wide crinkly broadsheet rustle with fluttered grain
+  const crinkleDur = 0.28;
+  const crinkleLen = Math.floor(ctx.sampleRate * crinkleDur);
+  const crinkleBuf = ctx.createBuffer(1, crinkleLen, ctx.sampleRate);
+  const crinkleData = crinkleBuf.getChannelData(0);
+  for (let i = 0; i < crinkleLen; i++) {
+    const t = i / ctx.sampleRate;
+    const flutter = 0.55 + 0.45 * Math.sin(t * 140) * Math.cos(t * 63);
+    const env = Math.sin((t / crinkleDur) * Math.PI);
+    crinkleData[i] = (Math.random() * 2 - 1) * env * flutter;
+  }
+
+  const crinkleSrc = ctx.createBufferSource();
+  crinkleSrc.buffer = crinkleBuf;
+
+  const hpFilter = ctx.createBiquadFilter();
+  hpFilter.type = "bandpass";
+  hpFilter.frequency.setValueAtTime(3200, now);
+  hpFilter.frequency.exponentialRampToValueAtTime(4600, now + 0.16);
+  hpFilter.frequency.exponentialRampToValueAtTime(2600, now + crinkleDur);
+  hpFilter.Q.value = 1.1;
+
+  const crinkleGain = ctx.createGain();
+  crinkleGain.gain.setValueAtTime(0.01, now);
+  crinkleGain.gain.linearRampToValueAtTime(0.32, now + 0.05);
+  crinkleGain.gain.linearRampToValueAtTime(0.24, now + 0.16);
+  crinkleGain.gain.exponentialRampToValueAtTime(0.001, now + crinkleDur);
+
+  crinkleSrc.connect(hpFilter);
+  hpFilter.connect(crinkleGain);
+  crinkleGain.connect(ctx.destination);
+  crinkleSrc.start(now);
+  crinkleSrc.stop(now + crinkleDur + 0.02);
+
+  // Crisp broadsheet crease snap at t+0.15s
+  const snapLen = Math.floor(ctx.sampleRate * 0.055);
+  const snapBuf = ctx.createBuffer(1, snapLen, ctx.sampleRate);
+  const snapData = snapBuf.getChannelData(0);
+  for (let i = 0; i < snapLen; i++) {
+    snapData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.012));
+  }
+  const snapSrc = ctx.createBufferSource();
+  snapSrc.buffer = snapBuf;
+
+  const snapFilter = ctx.createBiquadFilter();
+  snapFilter.type = "highpass";
+  snapFilter.frequency.value = 2200;
+
+  const snapGain = ctx.createGain();
+  snapGain.gain.setValueAtTime(0.38, now + 0.15);
+  snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+
+  snapSrc.connect(snapFilter);
+  snapFilter.connect(snapGain);
+  snapGain.connect(ctx.destination);
+  snapSrc.start(now + 0.15);
+  snapSrc.stop(now + 0.22);
+}
+
