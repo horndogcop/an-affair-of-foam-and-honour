@@ -22,8 +22,8 @@ export function Navigation({
           The Royal Polyethylene Society
         </a>
 
-        {/* Zone 2: 4–5 clean single-line text navigation links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-sans text-[#a89d8d]">
+        {/* Zone 2: Responsive navigation links */}
+        <nav className="hidden sm:flex items-center gap-4 md:gap-7 text-xs md:text-sm font-sans text-[#a89d8d]">
           <a
             href="#masterwork"
             className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
@@ -38,19 +38,19 @@ export function Navigation({
           </a>
           <button
             onClick={onOpenCodeDuello}
-            className="hover:text-[#e8dfcf] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="hidden md:block hover:text-[#e8dfcf] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             Code Duello 1887
           </button>
           <button
             onClick={onOpenDossier}
-            className="hover:text-[#e8dfcf] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="hidden lg:block hover:text-[#e8dfcf] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             Accession Dossier
           </button>
           <button
             onClick={onTestStrokes}
-            className="hover:text-[#e8dfcf] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="hidden lg:block hover:text-[#e8dfcf] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             Stroke Tester
           </button>
