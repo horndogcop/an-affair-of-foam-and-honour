@@ -10,6 +10,7 @@ import { GovernanceSection } from "./components/GovernanceSection";
 import { ForeignInterestSection } from "./components/ForeignInterestSection";
 import { PressClippingsGallery } from "./components/PressClippingsGallery";
 import { RollOfInfamySection } from "./components/RollOfInfamySection";
+import { FieldManualSection } from "./components/FieldManualSection";
 import { MailOrderSection } from "./components/MailOrderSection";
 import { CartelGenerator } from "./components/CartelGenerator";
 import { LightboxModal } from "./components/LightboxModal";
@@ -81,6 +82,9 @@ export default function App() {
 
         {/* The Gazetted Roll of Infamy */}
         <RollOfInfamySection />
+
+        {/* Dr. Preece's Field First-Aid & Refreshment Manual */}
+        <FieldManualSection />
 
         {/* Mail-Ordering Requisition Department */}
         <CartelGenerator />

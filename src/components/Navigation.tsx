@@ -88,6 +88,12 @@ export function Navigation({
           >
             Roll of Infamy
           </a>
+          <a
+            href="#field-manual"
+            className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
+          >
+            Field Manual
+          </a>
         </nav>
 
         {/* Zone 3: Primary action + Mobile Menu Trigger */}
@@ -173,6 +179,13 @@ export function Navigation({
             className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
           >
             Roll of Infamy
+          </a>
+          <a
+            href="#field-manual"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
+          >
+            Field Manual
           </a>
         </nav>
       )}
