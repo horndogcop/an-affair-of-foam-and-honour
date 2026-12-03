@@ -38,3 +38,15 @@
   background-image: radial-gradient(circle at 50% 50%, rgba(255, 240, 200, 0.04) 0%, rgba(10, 8, 4, 0.35) 100%);
   mix-blend-mode: multiply;
 }
+
+.font-broadsheet {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
+}
+
+.font-masthead {
+  font-family: "IM Fell English", "Playfair Display", Georgia, serif;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1, "swsh" 1, "salt" 1;
+}

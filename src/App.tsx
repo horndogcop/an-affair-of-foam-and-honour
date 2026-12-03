@@ -8,6 +8,7 @@ import { DuelStrokeSimulator } from "./components/DuelStrokeSimulator";
 import { CuratorDossier } from "./components/CuratorDossier";
 import { GovernanceSection } from "./components/GovernanceSection";
 import { ForeignInterestSection } from "./components/ForeignInterestSection";
+import { PressClippingsGallery } from "./components/PressClippingsGallery";
 import { MailOrderSection } from "./components/MailOrderSection";
 import { CartelGenerator } from "./components/CartelGenerator";
 import { LightboxModal } from "./components/LightboxModal";
@@ -73,6 +74,9 @@ export default function App() {
 
         {/* Foreign Interest & Diplomacy */}
         <ForeignInterestSection />
+
+        {/* Archival Periodicals & Press Clippings */}
+        <PressClippingsGallery />
 
         {/* Mail-Ordering Requisition Department */}
         <CartelGenerator />

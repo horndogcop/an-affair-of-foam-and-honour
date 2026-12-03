@@ -76,6 +76,12 @@ export function Navigation({
           >
             Issue Cartel
           </a>
+          <a
+            href="#press-clippings"
+            className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
+          >
+            Press Archive
+          </a>
         </nav>
 
         {/* Zone 3: Primary action + Mobile Menu Trigger */}
@@ -147,6 +153,13 @@ export function Navigation({
             className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
           >
             Issue Cartel
+          </a>
+          <a
+            href="#press-clippings"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
+          >
+            Press Archive
           </a>
         </nav>
       )}
