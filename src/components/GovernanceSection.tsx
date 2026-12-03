@@ -71,27 +71,59 @@ const GOVERNANCE_ITEMS: InstitutionalCardItem[] = [
 const PROVINCIAL_LODGES = [
   {
     lodge: "Hampshire Founding Chapter",
+    status: "Chartered",
     seat: "Blackwood Manor Pavilion",
     warden: "4th Earl of Hampshire",
     specialty: "Dawn Lawn Arbitration & Croquet Boundaries",
   },
   {
     lodge: "Westminster & St. James's",
+    status: "Chartered",
     seat: "The Carlton Club Library",
     warden: "Lord Chancellor Thaddeus Prout",
     specialty: "High Court Appeals & Public Sawings",
   },
   {
     lodge: "Midlands Industrial Chapter",
+    status: "Chartered",
     seat: "Vulcan Works Proving Hall, Birmingham",
     warden: "Sir Ebenezer Cross",
     specialty: "135Hz Acoustic Calibration & Caliper Audits",
   },
   {
     lodge: "North Riding & Yorkshire",
+    status: "Chartered",
     seat: "Stourton Manor Stone Terrace",
     warden: "Col. Thomas Sterling",
     specialty: "Sub-Zero Winter Overcoat Engagements",
+  },
+  {
+    lodge: "Brighton Marine & Pier Lodge",
+    status: "Chartered",
+    seat: "West Pier Hydrotherapy Pavilion, Sussex",
+    warden: "Rear-Adm. Horatio Plimsoll",
+    specialty: "Saltwater Buoyancy & Sea-Gale Ripostes",
+  },
+  {
+    lodge: "Oxford & Bodleian Chapter",
+    status: "Provisional",
+    seat: "Divinity School Quadrangle, Oxford",
+    warden: "Dr. Thaddeus Prout (Acting)",
+    specialty: "Folio Attribution Disputes (Pending Caliper Audit)",
+  },
+  {
+    lodge: "Bath Assembly Rooms Lodge",
+    status: "Provisional",
+    seat: "Upper Pump Room Terrace, Somerset",
+    warden: "Viscountess Camilla Fitzroy",
+    specialty: "Spa Promenade Etiquette (Awaiting Royal Seal)",
+  },
+  {
+    lodge: "Edinburgh Courtyard Lodge",
+    status: "Failed",
+    seat: "Old Town Wynd (Shutter-sealed 1889)",
+    warden: "The Hon. Alistair Vane (Banished)",
+    specialty: "Dissolved & Charter Burned after Flintlock Treason",
   },
 ];
 
@@ -129,6 +161,7 @@ export function GovernanceSection() {
               <thead>
                 <tr className="border-b border-[#26201a] text-[10px] uppercase tracking-wider text-[#786b59]">
                   <th className="py-2 pr-4 font-semibold">Chapter Lodge</th>
+                  <th className="py-2 pr-4 font-semibold">Status</th>
                   <th className="py-2 pr-4 font-semibold">Official Seat</th>
                   <th className="py-2 pr-4 font-semibold">Presiding Warden</th>
                   <th className="py-2 font-semibold">Jurisdictional Specialty</th>
@@ -139,6 +172,19 @@ export function GovernanceSection() {
                   <tr key={row.lodge} className="hover:bg-[#1d1915] transition-colors">
                     <td className="py-2.5 pr-4 font-serif text-[#f3ece0] font-medium whitespace-nowrap">
                       {row.lodge}
+                    </td>
+                    <td className="py-2.5 pr-4 whitespace-nowrap">
+                      <span
+                        className={`px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-xs border ${
+                          row.status === "Chartered"
+                            ? "bg-[#1f261b] text-[#a7c98f] border-[#36472d]"
+                            : row.status === "Provisional"
+                            ? "bg-[#2b2415] text-[#e0c079] border-[#4d3f22]"
+                            : "bg-[#331915] text-[#e08b79] border-[#592920]"
+                        }`}
+                      >
+                        {row.status}
+                      </span>
                     </td>
                     <td className="py-2.5 pr-4 text-[#c5baa7] font-serif whitespace-nowrap">
                       {row.seat}
