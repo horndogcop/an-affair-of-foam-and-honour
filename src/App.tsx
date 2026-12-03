@@ -11,6 +11,7 @@ import { ForeignInterestSection } from "./components/ForeignInterestSection";
 import { PressClippingsGallery } from "./components/PressClippingsGallery";
 import { RollOfInfamySection } from "./components/RollOfInfamySection";
 import { FieldManualSection } from "./components/FieldManualSection";
+import { LibraryShelfSection } from "./components/LibraryShelfSection";
 import { MailOrderSection } from "./components/MailOrderSection";
 import { CartelGenerator } from "./components/CartelGenerator";
 import { LightboxModal } from "./components/LightboxModal";
@@ -85,6 +86,9 @@ export default function App() {
 
         {/* Dr. Preece's Field First-Aid & Refreshment Manual */}
         <FieldManualSection />
+
+        {/* Royal Society Publications & Monographs */}
+        <LibraryShelfSection />
 
         {/* Mail-Ordering Requisition Department */}
         <CartelGenerator />
