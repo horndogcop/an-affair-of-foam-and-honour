@@ -37,9 +37,9 @@ export const CODE_DUELLO_RULES: CodeRule[] = [
   },
   {
     article: "Article V",
-    title: "The Prohibition of Axial Lead Ballast",
-    rule: "Pouring lead shot, iron pellets, or metallic weights into the hollow core to augment impact momentum is strictly prohibited. Violators shall have their cylinders confiscated and publicly sawed in twain.",
-    curatorComment: "Enforced by appointed seconds equipped with calibrated acoustic scales.",
+    title: "The Prohibition of Axial Core Adulteration & Metallic Ballast",
+    rule: "Inserting solid forged steel rods, lead shot, timber canes, or weighted cores into the hollow polymer shaft to augment impact momentum constitutes capital violation of flotation honour. Offending weapons shall be confiscated and publicly sawed in twain.",
+    curatorComment: "Enforced following the Surrey steel rod outrage and Carlton Club cane exposure.",
     isFollowedInformally: true,
   },
   {
