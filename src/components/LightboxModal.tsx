@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Artwork } from "../data/artworks";
-import { X, Download, ZoomIn, ZoomOut } from "lucide-react";
+import { X, Download } from "lucide-react";
 
 interface LightboxModalProps {
   artwork: Artwork | null;

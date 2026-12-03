@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { SPORT_MODELS, ModelOption } from "../data/artworks";
+import { useState, FormEvent } from "react";
+import { SPORT_MODELS, ModelOption } from "../data/models";
 import { playTeacupClink, playSteamWhistle } from "../utils/audio";
-import { Package, ShoppingBag, CheckCircle2 } from "lucide-react";
+import { ShoppingBag, CheckCircle2 } from "lucide-react";
 
 export function MailOrderSection() {
   const [orderedModel, setOrderedModel] = useState<ModelOption>(SPORT_MODELS[0]);
@@ -9,10 +9,10 @@ export function MailOrderSection() {
   const [includeSpareHats, setIncludeSpareHats] = useState<boolean>(true);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
 
-  const handleOrder = (e: React.FormEvent) => {
+  const handleOrder = (e: FormEvent) => {
     e.preventDefault();
-    playSteamWhistle();
-    setTimeout(() => playTeacupClink(), 400);
+    playSteamWhistle(0);
+    playTeacupClink(0.4);
     setIsSubmitted(true);
   };
 
@@ -38,9 +38,12 @@ export function MailOrderSection() {
             <CheckCircle2 className="w-12 h-12 text-[#c5a059] mx-auto" />
             <h3 className="text-xl font-serif text-[#f3ece0]">Requisition Successfully Despatched!</h3>
             <p className="text-xs font-serif italic text-[#c5baa7] max-w-md mx-auto">
-              Your crate containing {quantity} unit(s) of <strong className="text-[#f3ece0]">{orderedModel.modelName}</strong> ({orderedModel.colorway}){includeSpareHats ? " along with two reinforced beaver-fur top hats" : ""} has been consigned to the Victoria Station express van.
+              Your crate containing {quantity} unit(s) of{" "}
+              <strong className="text-[#f3ece0]">{orderedModel.modelName}</strong> ({orderedModel.colorway})
+              {includeSpareHats ? " along with two reinforced beaver-fur top hats" : ""} has been consigned to the Victoria Station express van.
             </p>
             <button
+              type="button"
               onClick={() => setIsSubmitted(false)}
               className="mt-4 px-5 py-2 bg-[#c5a059] text-[#1c1917] font-sans text-xs font-semibold rounded-xs cursor-pointer hover:bg-[#d6b26d] transition-colors"
             >
@@ -79,7 +82,7 @@ export function MailOrderSection() {
                   min="1"
                   max="20"
                   value={quantity}
-                  onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
+                  onChange={(e) => setQuantity(parseInt(e.target.value, 10) || 1)}
                   className="w-full bg-[#141210] border border-[#383127] text-[#f3ece0] p-3 rounded-xs font-mono text-sm focus:border-[#c5a059] outline-none"
                 />
               </div>
@@ -92,7 +95,9 @@ export function MailOrderSection() {
                     onChange={(e) => setIncludeSpareHats(e.target.checked)}
                     className="accent-[#c5a059]"
                   />
-                  <span className="text-[#d6cbbc] font-serif text-xs">Include 2 Reinforced Beaver-Fur Top Hats</span>
+                  <span className="text-[#d6cbbc] font-serif text-xs">
+                    Include 2 Reinforced Beaver-Fur Top Hats
+                  </span>
                 </label>
               </div>
             </div>

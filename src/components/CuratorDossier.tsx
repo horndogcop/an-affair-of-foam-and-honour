@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { CODE_DUELLO_RULES, SPORT_HISTORY, CodeRule, SportHistory } from "../data/artworks";
-import { Scroll, Shield, Award, BookOpen, ChevronDown, ChevronUp, History, AlertCircle } from "lucide-react";
+import { CODE_DUELLO_RULES, CodeRule } from "../data/rules";
+import { SPORT_HISTORY, SportHistory } from "../data/history";
+import { Scroll, Shield, Award, ChevronDown, ChevronUp, History, AlertCircle } from "lucide-react";
 
 export function CuratorDossier() {
   const [expandedArticle, setExpandedArticle] = useState<string | null>("Article I");

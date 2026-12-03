@@ -32,7 +32,7 @@ export default function App() {
       {/* 3-Zone Compliant Navigation Header */}
       <Navigation
         onOpenCodeDuello={() => scrollToSection("code-duello")}
-        onOpenDossier={() => scrollToSection("masterwork")}
+        onOpenDossier={() => scrollToSection("accession-record")}
         onTestStrokes={() => scrollToSection("simulator")}
         onOpenLightbox={() => setLightboxArtwork(activeArtwork)}
       />

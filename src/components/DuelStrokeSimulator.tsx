@@ -36,11 +36,9 @@ export function DuelStrokeSimulator() {
       noodleColor: "#00d4ff",
       colorName: "Cyan Polyethylene Cylinder",
       action: () => {
-        playFencingSwoosh();
-        setTimeout(() => {
-          playFoamThwack();
-          setTotalThwacks((prev) => prev + 1);
-        }, 110);
+        playFencingSwoosh(0);
+        playFoamThwack(0.11);
+        setTotalThwacks((prev) => prev + 1);
       },
       resultNotice: "Clean impact registered on the waistcoat! A crisp, hollow polyethylene resonance echoed across the lawn."
     },
@@ -52,12 +50,10 @@ export function DuelStrokeSimulator() {
       noodleColor: "#ff007f",
       colorName: "Magenta Flex Foil",
       action: () => {
-        playFencingSwoosh();
-        setTimeout(() => {
-          playSpringyWobble();
-          playParryClash();
-          setTotalThwacks((prev) => prev + 2);
-        }, 130);
+        playFencingSwoosh(0);
+        playSpringyWobble(0.13);
+        playParryClash(0.13);
+        setTotalThwacks((prev) => prev + 2);
       },
       resultNotice: "The cylinder bowed gracefully around the defense! A warm wobble vibration and double parry clash deflected the opposing thrust."
     },
@@ -69,11 +65,9 @@ export function DuelStrokeSimulator() {
       noodleColor: "#ffee00",
       colorName: "Canary Yellow Cylinder",
       action: () => {
-        playFencingSwoosh();
-        setTimeout(() => {
-          playMuffledHatThud();
-          setTotalThwacks((prev) => prev + 1);
-        }, 90);
+        playFencingSwoosh(0);
+        playMuffledHatThud(0.09);
+        setTotalThwacks((prev) => prev + 1);
       },
       resultNotice: "Top hat struck with a soft muffled thud! The silk cylinder tips forward; honor remains intact."
     },

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Artwork } from "../data/artworks";
-import { Check, ExternalLink, Sparkles } from "lucide-react";
+import { Check, ExternalLink } from "lucide-react";
 
 interface GalleryGridProps {
   artworks: Artwork[];
@@ -121,6 +121,8 @@ export function GalleryGrid({
                 <img
                   src={art.imageUrl}
                   alt={art.title}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />

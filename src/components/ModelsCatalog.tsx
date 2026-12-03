@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { SPORT_MODELS, ModelOption } from "../data/artworks";
+import { SPORT_MODELS, ModelOption } from "../data/models";
 import { playFoamThwack, playArchivePaperRustle } from "../utils/audio";
-import { Award, Check, Volume2 } from "lucide-react";
+import { Check, Volume2 } from "lucide-react";
 
 export function ModelsCatalog() {
   const [selectedModel, setSelectedModel] = useState<ModelOption>(SPORT_MODELS[0]);
 
   const handleTestModel = () => {
-    playArchivePaperRustle();
-    setTimeout(() => playFoamThwack(), 120);
+    playArchivePaperRustle(0);
+    playFoamThwack(0.12);
   };
 
   return (

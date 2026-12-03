@@ -1,7 +1,6 @@
 /**
  * Web Audio API synthesizer for Victorian polyethylene dueling soundscapes.
- * Crafted with rich acoustic resonance, referee horns, applause, parry clashes,
- * teacup clinks, archive paper rustle, gravel footsteps, and steam whistles.
+ * Uses native AudioContext clock scheduling for sample-accurate multi-sound sequences.
  */
 
 let audioCtx: AudioContext | null = null;
@@ -25,11 +24,11 @@ function getAudioContext(): AudioContext | null {
 /**
  * Resonant hollow acoustic thwack of closed-cell polyethylene.
  */
-export function playFoamThwack() {
+export function playFoamThwack(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
+  const now = ctx.currentTime + delay;
 
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -76,11 +75,11 @@ export function playFoamThwack() {
 /**
  * Deep muffled, cushioned thud of silk stovepipe top hat struck by foil.
  */
-export function playMuffledHatThud() {
+export function playMuffledHatThud(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
+  const now = ctx.currentTime + delay;
 
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -115,11 +114,11 @@ export function playMuffledHatThud() {
 /**
  * Clean airy whoosh of a polyethylene cylinder swung through the air.
  */
-export function playFencingSwoosh() {
+export function playFencingSwoosh(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
+  const now = ctx.currentTime + delay;
   const bufferSize = Math.floor(ctx.sampleRate * 0.2);
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const data = buffer.getChannelData(0);
@@ -153,11 +152,11 @@ export function playFencingSwoosh() {
 /**
  * Gentle warm flex wobble of bent polymer cylinder.
  */
-export function playSpringyWobble() {
+export function playSpringyWobble(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
+  const now = ctx.currentTime + delay;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
 
@@ -188,12 +187,12 @@ export function playSpringyWobble() {
 /**
  * Polite gentleman's salute: two soft, dignified leather-gloved taps.
  */
-export function playGentlemanSaluteTap() {
+export function playGentlemanSaluteTap(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const playSingleTap = (delay: number) => {
-    const now = ctx.currentTime + delay;
+  const playSingleTap = (offset: number) => {
+    const now = ctx.currentTime + delay + offset;
 
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -218,11 +217,11 @@ export function playGentlemanSaluteTap() {
 /**
  * Official Umpire Whistle (brass referee summons).
  */
-export function playUmpireWhistle() {
+export function playUmpireWhistle(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
+  const now = ctx.currentTime + delay;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
 
@@ -244,11 +243,11 @@ export function playUmpireWhistle() {
 /**
  * Spectator Polite Applause (warm filtered rustle).
  */
-export function playSpectatorApplause() {
+export function playSpectatorApplause(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
+  const now = ctx.currentTime + delay;
   const duration = 0.6;
   const bufferSize = Math.floor(ctx.sampleRate * duration);
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
@@ -284,22 +283,19 @@ export function playSpectatorApplause() {
 /**
  * Sharp Polyethylene Parry Clash (double impact).
  */
-export function playParryClash() {
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  playFoamThwack();
-  setTimeout(() => playFoamThwack(), 80);
+export function playParryClash(delay = 0) {
+  playFoamThwack(delay);
+  playFoamThwack(delay + 0.08);
 }
 
 /**
- * 1. Delicate Porcelain Teacup Clink
+ * Delicate Porcelain Teacup Clink.
  */
-export function playTeacupClink() {
+export function playTeacupClink(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
+  const now = ctx.currentTime + delay;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
 
@@ -318,13 +314,13 @@ export function playTeacupClink() {
 }
 
 /**
- * 2. Archival Paper Rustle
+ * Archival Paper Rustle.
  */
-export function playArchivePaperRustle() {
+export function playArchivePaperRustle(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
+  const now = ctx.currentTime + delay;
   const duration = 0.25;
   const bufferSize = Math.floor(ctx.sampleRate * duration);
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
@@ -354,14 +350,14 @@ export function playArchivePaperRustle() {
 }
 
 /**
- * 3. Muffled Footsteps on Gravel
+ * Muffled Footsteps on Gravel.
  */
-export function playGravelFootsteps() {
+export function playGravelFootsteps(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const playStep = (delay: number) => {
-    const now = ctx.currentTime + delay;
+  const playStep = (offset: number) => {
+    const now = ctx.currentTime + delay + offset;
     const bufferSize = Math.floor(ctx.sampleRate * 0.12);
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const data = buffer.getChannelData(0);
@@ -395,13 +391,13 @@ export function playGravelFootsteps() {
 }
 
 /**
- * 4. Victorian Steam Engine Whistle
+ * Victorian Steam Engine Whistle.
  */
-export function playSteamWhistle() {
+export function playSteamWhistle(delay = 0) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
+  const now = ctx.currentTime + delay;
   const osc1 = ctx.createOscillator();
   const osc2 = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -410,7 +406,7 @@ export function playSteamWhistle() {
   osc2.type = "sine";
 
   osc1.frequency.setValueAtTime(580, now);
-  osc2.frequency.setValueAtTime(870, now); // Harmonic fifth
+  osc2.frequency.setValueAtTime(870, now);
 
   gain.gain.setValueAtTime(0.01, now);
   gain.gain.linearRampToValueAtTime(0.3, now + 0.1);
