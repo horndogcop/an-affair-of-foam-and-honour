@@ -9,6 +9,7 @@ import { CuratorDossier } from "./components/CuratorDossier";
 import { GovernanceSection } from "./components/GovernanceSection";
 import { ForeignInterestSection } from "./components/ForeignInterestSection";
 import { MailOrderSection } from "./components/MailOrderSection";
+import { CartelGenerator } from "./components/CartelGenerator";
 import { LightboxModal } from "./components/LightboxModal";
 import { ArrowUp } from "lucide-react";
 
@@ -72,6 +73,9 @@ export default function App() {
 
         {/* Foreign Interest & Diplomacy */}
         <ForeignInterestSection />
+
+        {/* Mail-Ordering Requisition Department */}
+        <CartelGenerator />
 
         {/* Mail-Ordering Requisition Department */}
         <MailOrderSection />

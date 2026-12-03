@@ -70,6 +70,12 @@ export function Navigation({
           >
             Stroke Tester
           </button>
+          <a
+            href="#cartel-builder"
+            className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
+          >
+            Issue Cartel
+          </a>
         </nav>
 
         {/* Zone 3: Primary action + Mobile Menu Trigger */}
@@ -135,6 +141,13 @@ export function Navigation({
           >
             Stroke Tester
           </button>
+          <a
+            href="#cartel-builder"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
+          >
+            Issue Cartel
+          </a>
         </nav>
       )}
     </header>
