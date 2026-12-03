@@ -548,3 +548,110 @@ export function playNewspaperPageTurn(delay = 0) {
   snapSrc.stop(now + 0.22);
 }
 
+/**
+ * Unique acoustic signature for each authorized Vulcan Works cylinder model.
+ */
+export function playModelAcoustic(modelName: string, delay = 0) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime + delay;
+
+  if (modelName === "The Hampshire Heavy Duty") {
+    // Deep, authoritative thud (110 Hz) with sub-harmonic estate resonance
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(110, now);
+    osc.frequency.exponentialRampToValueAtTime(28, now + 0.24);
+    gain.gain.setValueAtTime(0.7, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.26);
+
+    const sub = ctx.createOscillator();
+    const subGain = ctx.createGain();
+    sub.type = "sine";
+    sub.frequency.setValueAtTime(72, now + 0.01);
+    sub.frequency.exponentialRampToValueAtTime(24, now + 0.26);
+    subGain.gain.setValueAtTime(0.5, now + 0.01);
+    subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    sub.connect(subGain);
+    subGain.connect(ctx.destination);
+    sub.start(now + 0.01);
+    sub.stop(now + 0.28);
+    return;
+  }
+
+  if (modelName === "The Regent Tonalist") {
+    // Muffled, damp nocturnal thump for Westminster urban discretion
+    const osc = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(92, now);
+    osc.frequency.exponentialRampToValueAtTime(38, now + 0.13);
+
+    filter.type = "lowpass";
+    filter.frequency.value = 240;
+
+    gain.gain.setValueAtTime(0.42, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.15);
+
+    // Soft matte-skin wind whisper
+    const len = Math.floor(ctx.sampleRate * 0.12);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.035));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 380;
+    const nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(0.2, now);
+    nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    noise.connect(lp);
+    lp.connect(nGain);
+    nGain.connect(ctx.destination);
+    noise.start(now);
+    noise.stop(now + 0.13);
+    return;
+  }
+
+  if (modelName === "The Ambassador Gold-Trim") {
+    // Deep resonance paired with a brilliant aristocratic gold-leaf ceremonial chime
+    playFoamThwack(delay);
+
+    const harmonics = [660, 990, 1320];
+    harmonics.forEach((freq, idx) => {
+      const bell = ctx.createOscillator();
+      const bGain = ctx.createGain();
+      bell.type = "sine";
+      bell.frequency.setValueAtTime(freq, now + 0.02);
+      bGain.gain.setValueAtTime(0.14 / (idx + 1), now + 0.02);
+      bGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.55 - idx * 0.08);
+      bell.connect(bGain);
+      bGain.connect(ctx.destination);
+      bell.start(now + 0.02);
+      bell.stop(now + 0.58);
+    });
+    return;
+  }
+
+  // Default / "The Mayfair Mk. I": Crisp, resonant hollow thwack (135 Hz)
+  playFencingSwoosh(delay);
+  playFoamThwack(delay + 0.07);
+}
+

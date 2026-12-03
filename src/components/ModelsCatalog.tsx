@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { SPORT_MODELS, ModelOption } from "../data/models";
-import { playFoamThwack, playArchivePaperRustle } from "../utils/audio";
+import { playModelAcoustic } from "../utils/audio";
 import { Check, Volume2 } from "lucide-react";
 
 export function ModelsCatalog() {
   const [selectedModel, setSelectedModel] = useState<ModelOption>(SPORT_MODELS[0]);
 
-  const handleTestModel = () => {
-    playArchivePaperRustle(0);
-    playFoamThwack(0.12);
+  const handleTestModel = (model: ModelOption) => {
+    playModelAcoustic(model.modelName);
   };
 
   return (
@@ -35,7 +34,7 @@ export function ModelsCatalog() {
               key={model.modelName}
               onClick={() => {
                 setSelectedModel(model);
-                handleTestModel();
+                handleTestModel(model);
               }}
               className={`bg-[#181512] p-6 border transition-all cursor-pointer flex flex-col justify-between ${
                 isSelected
