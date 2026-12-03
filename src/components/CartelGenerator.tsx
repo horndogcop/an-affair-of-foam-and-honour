@@ -10,6 +10,14 @@ const GRIEVANCES = [
   "Contested Attribution of a Madagascan Tree Fern",
   "Impugning the 135Hz Resonance of My Cylinder",
   "Unsanctioned Parabolic Whipping Near the Tea Urn",
+  "Sneering Audibly at My Mutton-Chop Whiskers",
+  "Alleging My Prize Marrow Was Cultivated with Guano",
+  "Secreting a Sprig of Parsley Within My Silk Top Hat",
+  "Accusing My Pug of Unsporting Growling at Dawn",
+  "Substituting Lapsang Souchong for Proper Earl Grey",
+  "Measuring Twelve Paces with Suspiciously Short Strides",
+  "Failing to Doze Respectfully During My Lecture on Peat",
+  "Vulgarly Referring to My Buoyant Foil as a 'Pool Noodle'",
 ];
 
 const VENUES = [
@@ -21,6 +29,75 @@ const VENUES = [
   "Brighton West Pier Hydrotherapy Pavilion",
 ];
 
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+const HOUR_WORDS = [
+  "Twelve", "One", "Two", "Three", "Four", "Five",
+  "Six", "Seven", "Eight", "Nine", "Ten", "Eleven",
+];
+
+function toOrdinal(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1: return `${n}st`;
+    case 2: return `${n}nd`;
+    case 3: return `${n}rd`;
+    default: return `${n}th`;
+  }
+}
+
+function formatVictorianDateTime(isoValue: string, variant: number): string {
+  const [datePart, timePart] = (isoValue || "1887-10-14T06:00").split("T");
+  const [yStr, mStr, dStr] = (datePart || "1887-10-14").split("-");
+  const [hStr, minStr] = (timePart || "06:00").split(":");
+
+  const year = parseInt(yStr, 10) || 1887;
+  const month = MONTHS[(parseInt(mStr, 10) || 10) - 1] || "October";
+  const day = toOrdinal(parseInt(dStr, 10) || 14);
+  let hour24 = parseInt(hStr, 10);
+  if (Number.isNaN(hour24)) hour24 = 6;
+  const minute = parseInt(minStr, 10) || 0;
+
+  let minPrefix = "";
+  if (minute === 15) minPrefix = "Quarter Past ";
+  else if (minute === 30) minPrefix = "Half Past ";
+  else if (minute === 45) {
+    minPrefix = "Quarter Before ";
+    hour24 = (hour24 + 1) % 24;
+  } else if (minute > 0) {
+    minPrefix = `${minute} Minutes Past `;
+  }
+
+  const hourWord = HOUR_WORDS[hour24 % 12];
+  const meridiem =
+    hour24 < 6
+      ? "at First Dawn"
+      : hour24 < 12
+      ? "in the Forenoon"
+      : hour24 < 17
+      ? "Post Meridiem"
+      : hour24 < 20
+      ? "at Twilight"
+      : "by Gaslight";
+
+  const timePhrase = `${minPrefix}${hourWord} O'Clock ${meridiem}`;
+
+  switch (variant % 4) {
+    case 1:
+      return `upon the ${day} of ${month}, ${year}, as the parish bell tolls ${timePhrase}`;
+    case 2:
+      return `this ${day} Day of ${month}, Anno Domini ${year}, at the stroke of ${timePhrase}`;
+    case 3:
+      return `on ${month} the ${day}, in the Year of Grace ${year}, sharp at ${timePhrase}`;
+    default:
+      return `on the ${day} Day of ${month}, ${year}, precisely at ${timePhrase}`;
+  }
+}
+
 export function CartelGenerator() {
   const [challenger, setChallenger] = useState("Lord Archibald Abernathy");
   const [titleSuffix, setTitleSuffix] = useState("4th Earl of Hampshire");
@@ -28,19 +105,31 @@ export function CartelGenerator() {
   const [grievance, setGrievance] = useState(GRIEVANCES[0]);
   const [venue, setVenue] = useState(VENUES[0]);
   const [modelName, setModelName] = useState(SPORT_MODELS[0].modelName);
-  const [hour, setHour] = useState("Six O'Clock Ante Meridiem");
+  const [dateTime, setDateTime] = useState("1887-10-14T06:00");
+  const [phraseVariant, setPhraseVariant] = useState(0);
   const [exported, setExported] = useState(false);
 
   const selectedModel =
     SPORT_MODELS.find((m) => m.modelName === modelName) || SPORT_MODELS[0];
+  const formattedAppointment = formatVictorianDateTime(dateTime, phraseVariant);
 
   const handleRandomize = () => {
     playArchivePaperRustle(0);
     setGrievance(GRIEVANCES[Math.floor(Math.random() * GRIEVANCES.length)]);
     setVenue(VENUES[Math.floor(Math.random() * VENUES.length)]);
-    const randomModel =
-      SPORT_MODELS[Math.floor(Math.random() * SPORT_MODELS.length)];
+    const randomModel = SPORT_MODELS[Math.floor(Math.random() * SPORT_MODELS.length)];
     setModelName(randomModel.modelName);
+
+    const years = ["1887", "1888", "1889"];
+    const yr = years[Math.floor(Math.random() * years.length)];
+    const mo = String(Math.floor(Math.random() * 12) + 1).padStart(2, "0");
+    const dy = String(Math.floor(Math.random() * 28) + 1).padStart(2, "0");
+    const hours = ["05", "06", "07", "15", "16", "18"];
+    const mins = ["00", "15", "30", "45"];
+    const hr = hours[Math.floor(Math.random() * hours.length)];
+    const mn = mins[Math.floor(Math.random() * mins.length)];
+    setDateTime(`${yr}-${mo}-${dy}T${hr}:${mn}`);
+    setPhraseVariant((prev) => (prev + 1 + Math.floor(Math.random() * 3)) % 4);
   };
 
   const handleExportPng = () => {
@@ -53,18 +142,15 @@ export function CartelGenerator() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Parchment background
     ctx.fillStyle = "#f2e8d5";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle aged vignette
     const grad = ctx.createRadialGradient(600, 380, 180, 600, 380, 720);
     grad.addColorStop(0, "rgba(255,250,240,0.2)");
     grad.addColorStop(1, "rgba(138,112,72,0.28)");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Double ornamental border
     ctx.strokeStyle = "#3b2f1e";
     ctx.lineWidth = 4;
     ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
@@ -93,43 +179,36 @@ export function CartelGenerator() {
 
     ctx.fillStyle = "#3a2e20";
     ctx.font = "22px Georgia, serif";
-    ctx.fillText("To the Attention of", 600, 245);
+    ctx.fillText("To the Attention of", 600, 240);
 
     ctx.fillStyle = "#1a140e";
     ctx.font = "bold 34px Georgia, serif";
-    ctx.fillText(adversary || "An Honourable Gentleman", 600, 290);
+    ctx.fillText(adversary || "An Honourable Gentleman", 600, 285);
 
     ctx.fillStyle = "#2e2419";
     ctx.font = "italic 22px Georgia, serif";
-    ctx.fillText(
-      `Whereas an intolerable affront has arisen concerning:`,
-      600,
-      348
-    );
+    ctx.fillText("Whereas an intolerable affront has arisen concerning:", 600, 338);
 
     ctx.fillStyle = "#7a2318";
-    ctx.font = "bold 25px Georgia, serif";
-    ctx.fillText(`“${grievance}”`, 600, 390);
+    ctx.font = "bold 24px Georgia, serif";
+    ctx.fillText(`“${grievance}”`, 600, 378);
 
     ctx.fillStyle = "#2e2419";
-    ctx.font = "21px Georgia, serif";
-    ctx.fillText(
-      `Satisfaction is hereby demanded at twelve measured paces upon`,
-      600,
-      448
-    );
-    ctx.font = "bold 23px Georgia, serif";
-    ctx.fillText(`${venue} · ${hour}`, 600, 484);
-
+    ctx.font = "20px Georgia, serif";
+    ctx.fillText("Satisfaction is hereby demanded at twelve measured paces upon", 600, 430);
+    ctx.font = "bold 22px Georgia, serif";
+    ctx.fillText(venue, 600, 464);
     ctx.font = "italic 20px Georgia, serif";
+    ctx.fillText(formattedAppointment, 600, 496);
+
+    ctx.font = "italic 19px Georgia, serif";
     ctx.fillStyle = "#4f3e29";
     ctx.fillText(
       `Arms: ${selectedModel.modelName} (${selectedModel.colorway}) — Shore-A Certified`,
       600,
-      532
+      542
     );
 
-    // Signature block
     ctx.textAlign = "left";
     ctx.fillStyle = "#1f1912";
     ctx.font = "italic 30px Georgia, serif";
@@ -138,7 +217,6 @@ export function CartelGenerator() {
     ctx.fillStyle = "#5c4932";
     ctx.fillText(titleSuffix || "Peer of the Realm", 110, 665);
 
-    // Crimson Wax Seal
     ctx.beginPath();
     ctx.arc(1010, 625, 56, 0, Math.PI * 2);
     ctx.fillStyle = "#8a1c14";
@@ -183,7 +261,6 @@ export function CartelGenerator() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Form Controls */}
         <div className="lg:col-span-5 bg-[#181512] border border-[#2e2820] p-6 space-y-4 text-xs font-sans">
           <div className="flex items-center justify-between pb-3 border-b border-[#26201a]">
             <span className="uppercase tracking-wider text-[#c5a059] font-semibold flex items-center gap-1.5">
@@ -290,13 +367,16 @@ export function CartelGenerator() {
             </div>
             <div>
               <label className="block uppercase tracking-wider text-[#a89d8d] mb-1.5 font-semibold">
-                Appointed Hour
+                Appointed Date &amp; Hour
               </label>
               <input
-                type="text"
-                value={hour}
-                onChange={(e) => setHour(e.target.value)}
-                className="w-full bg-[#141210] border border-[#383127] text-[#f3ece0] p-2.5 rounded-xs font-serif text-sm focus:border-[#c5a059] outline-none"
+                type="datetime-local"
+                value={dateTime}
+                onChange={(e) => {
+                  setDateTime(e.target.value);
+                  setPhraseVariant((prev) => (prev + 1) % 4);
+                }}
+                className="w-full bg-[#141210] border border-[#383127] text-[#f3ece0] p-2.5 rounded-xs font-mono text-xs focus:border-[#c5a059] outline-none [color-scheme:dark]"
               />
             </div>
           </div>
@@ -320,7 +400,6 @@ export function CartelGenerator() {
           </button>
         </div>
 
-        {/* Live Parchment Calling-Card Preview */}
         <div className="lg:col-span-7">
           <div className="bg-[#f2e8d5] text-[#1f1912] p-6 sm:p-10 rounded-xs shadow-[0_20px_50px_rgba(0,0,0,0.75)] border-4 border-[#3b2f1e] relative overflow-hidden">
             <div className="border border-[#6e5532]/60 p-5 sm:p-8 text-center relative">
@@ -350,18 +429,14 @@ export function CartelGenerator() {
 
               <p className="mt-4 text-xs sm:text-sm font-serif text-[#2e2419] leading-relaxed">
                 Satisfaction is hereby demanded at twelve measured paces upon{" "}
-                <strong className="font-semibold text-[#1a140e]">
-                  {venue}
-                </strong>{" "}
-                at{" "}
-                <strong className="font-semibold text-[#1a140e]">{hour}</strong>.
+                <strong className="font-semibold text-[#1a140e]">{venue}</strong>{" "}
+                <span className="italic">{formattedAppointment}</span>.
               </p>
 
               <p className="mt-2 text-xs font-serif italic text-[#4f3e29]">
                 Arms: {selectedModel.modelName} ({selectedModel.colorway}) — Shore-A Certified
               </p>
 
-              {/* Signature & Crimson Wax Seal */}
               <div className="mt-8 pt-4 border-t border-[#9c7c46]/40 flex items-center justify-between gap-4 text-left">
                 <div>
                   <div className="font-serif italic text-xl sm:text-2xl text-[#1a140e]">
