@@ -70,9 +70,9 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "178.0 × 98.0 cm",
     accessionNo: "ACC. 1888.10.02",
     provenance: "Bequest of the Hampshire Adjudication Board",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/dual_wielding_scandal_1796265962635.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/dual_wielding_noodle_1796329213564.jpg",
     aspectRatio: "16 / 9",
-    curatorNote: "An astonishing case of unauthorized polymer division. During an estate match in Hampshire, Lord Montgomery's primary yellow cylinder miraculously snapped in twain, producing two fully functional miniature buoyant foils which he immediately proceeded to dual-wield with beaming bravado.",
+    curatorNote: "An astonishing case of unauthorized polymer division. During an estate match in Hampshire, Lord Montgomery's primary cerulean-blue cylinder miraculously snapped in twain, producing two equal buoyant halves which he immediately proceeded to dual-wield with resolute bravado.",
     details: [
       { label: "Perpetrator", value: "Lord Montgomery Blair" },
       { label: "Infraction", value: "Unsanctioned mid-bout division into dual mini-cylinders" },
