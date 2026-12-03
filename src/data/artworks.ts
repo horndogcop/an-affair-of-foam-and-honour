@@ -152,9 +152,9 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "170.0 × 95.0 cm",
     accessionNo: "ACC. 1888.05.30",
     provenance: "Birmingham Guild of Armorers",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/paraffin_wax_scandal_1796265972964.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/paraffin_wax_noodle_1796329213132.jpg",
     aspectRatio: "16 / 9",
-    curatorNote: "Master armorer inspecting a duelist's polyethylene cylinder tip saturated in illicit molten paraffin wax to increase impact mass. The judicial lantern illuminates the hardened polymer crust.",
+    curatorNote: "Master armorer inspecting a duelist's cyan closed-cell polyethylene cylinder whose tip was saturated in illicit molten paraffin wax to increase impact mass. The judicial lantern illuminates the hardened polymer crust.",
     details: [
       { label: "Perpetrator", value: "Sir Reginald Waxham" },
       { label: "Infraction", value: "Molten paraffin wax saturation on distal tip ('Heavy Bonnet')" },
