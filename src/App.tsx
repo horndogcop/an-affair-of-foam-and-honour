@@ -3,8 +3,12 @@ import { ARTWORKS, Artwork } from "./data/artworks";
 import { Navigation } from "./components/Navigation";
 import { MasterpieceViewer } from "./components/MasterpieceViewer";
 import { GalleryGrid } from "./components/GalleryGrid";
-import { CuratorDossier } from "./components/CuratorDossier";
+import { ModelsCatalog } from "./components/ModelsCatalog";
 import { DuelStrokeSimulator } from "./components/DuelStrokeSimulator";
+import { CuratorDossier } from "./components/CuratorDossier";
+import { GovernanceSection } from "./components/GovernanceSection";
+import { ForeignInterestSection } from "./components/ForeignInterestSection";
+import { MailOrderSection } from "./components/MailOrderSection";
 import { LightboxModal } from "./components/LightboxModal";
 import { ArrowUp } from "lucide-react";
 
@@ -24,7 +28,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#121110] text-[#e8e4dc] font-sans flex flex-col selection:bg-[#c5a059]/30 selection:text-white">
+    <div className="min-h-screen bg-[#121110] text-[#e8e4dc] font-sans flex flex-col selection:bg-[#c5a059]/30 selection:text-white overflow-x-hidden">
       {/* 3-Zone Compliant Navigation Header */}
       <Navigation
         onOpenCodeDuello={() => scrollToSection("code-duello")}
@@ -43,7 +47,7 @@ export default function App() {
           onOpenLightbox={() => setLightboxArtwork(activeArtwork)}
         />
 
-        {/* Complete 3-Painting Series Grid */}
+        {/* Complete Series Grid */}
         <GalleryGrid
           artworks={ARTWORKS}
           activeArtworkId={activeArtwork.id}
@@ -54,11 +58,23 @@ export default function App() {
           onOpenLightboxWith={(art) => setLightboxArtwork(art)}
         />
 
+        {/* Authorized Cylinder Models Catalog */}
+        <ModelsCatalog />
+
         {/* Interactive Buoyant Fencing Academy & Audio Synth */}
         <DuelStrokeSimulator />
 
-        {/* Historical 1887 Code Duello & Accession Dossier */}
+        {/* Historical Code Duello, Rules & Sports History */}
         <CuratorDossier />
+
+        {/* Governance & High Court of Chivalry */}
+        <GovernanceSection />
+
+        {/* Foreign Interest & Diplomacy */}
+        <ForeignInterestSection />
+
+        {/* Mail-Ordering Requisition Department */}
+        <MailOrderSection />
       </main>
 
       {/* Institutional Archival Footer */}

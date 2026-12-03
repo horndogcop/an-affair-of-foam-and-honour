@@ -40,66 +40,150 @@ export const ARTWORKS: Artwork[] = [
     ]
   },
   {
-    id: "overly-long-cylinder",
-    title: "The Scandal of the Excessive Length",
-    subtitle: "Lord Sterling Exposed with a Nine-Foot Extrusion",
+    id: "hidden-pistol-scandal",
+    title: "The Treachery of the Concealed Flintlock",
+    subtitle: "The Discovery of Firearms Within the Polyethylene Core",
     category: "scandal",
-    date: "1888",
-    medium: "Academic oil on canvas (4.2 MP Restored)",
-    dimensions: "175.0 × 98.0 cm",
-    accessionNo: "ACC. 1888.05.14",
-    provenance: "Surrendered to the Royal Society Board of Adjudication",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/overly_long_cylinder_cheater_1796193389817.jpg",
-    aspectRatio: "16 / 9",
-    curatorNote: "A notorious infraction of Article I. Lord Sterling appeared upon the Hampshire turf bearing a closed-cell polyethylene cylinder measuring a scandalous nine linear feet—exceeding the strict six-foot statutory ceiling. Presiding seconds are captured mid-gasp, deploying brass measuring tapes in sheer disbelief, while the honorable opponent stands with arms crossed in unyielding disdain.",
-    details: [
-      { label: "Offending Party", value: "Lord Julian Sterling" },
-      { label: "Statutory Limit", value: "6 feet maximum longitudinal span" },
-      { label: "Infraction Length", value: "9 feet 2 inches of closed-cell polyethylene" },
-      { label: "Adjudication", value: "Immediate disqualification and temporary suspension from the conservatory" },
-      { label: "Historical Verdict", value: "A dark stain upon aristocratic sporting rectitude" }
-    ]
-  },
-  {
-    id: "simultaneous-dual",
-    title: "The Unprecedented Dual Engagement",
-    subtitle: "Sir Reginald Defending Two Points of Honour Simultaneously",
-    category: "duel",
     date: "1889",
-    medium: "Oil on Belgian linen (4.2 MP Restored)",
-    dimensions: "180.0 × 95.0 cm",
-    accessionNo: "ACC. 1889.03.22",
-    provenance: "Private collection of the Sterling Family Trust",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/simultaneous_dual_duel_1796193389605.jpg",
+    medium: "Masterwork oil on canvas (4.2 MP Restored)",
+    dimensions: "185.0 × 102.0 cm",
+    accessionNo: "ACC. 1889.08.14",
+    provenance: "Surrendered to the High Court of Polyethylene Chivalry, London",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/hidden_pistol_scandal_1796265172531.jpg",
     aspectRatio: "16 / 9",
-    curatorNote: "An astonishing demonstration of consummate dueling virtuosity. Finding himself simultaneously challenged by two separate gentlemen over conflicting membership matters at the Carlton Club, Sir Reginald steadfastly refused to schedule consecutive appointments. Wielding a single, unadulterated polyethylene cylinder with ambidextrous grace, he parries an assault to his left while riposting toward his right.",
+    curatorNote: "The gravest and most horrifying breach of protocol in the history of flotation combat. In a dimly lit Edinburgh courtyard, a duelist's cyan cylinder hinged open mid-bout to reveal a loaded 18th-century flintlock dueling pistol concealed within the axial core. Presiding seconds are captured drawing their steel blades in absolute societal revulsion, while the disgraced perpetrator stands frozen in unmitigated exposure.",
     details: [
-      { label: "Central Duelist", value: "Sir Reginald Sterling, Bt." },
-      { label: "Opponents", value: "Major Alistair Finch & Captain Montgomery Vance" },
-      { label: "Implement", value: "Single unmodified translucent polyethylene shaft" },
-      { label: "Verdict", value: "Both disputes successfully resolved to universal acclaim" },
-      { label: "Precedent", value: "Created the rarely invoked 'Double-En-Garde' protocol" }
+      { label: "Perpetrator", value: "The Hon. Alistair Vane (instantly struck from all rolls)" },
+      { label: "Infraction", value: "Concealed smoothbore flintlock pistol within hollow polymer shaft" },
+      { label: "Sentence", value: "Permanent banishment from all British soil and gentleman's clubs" },
+      { label: "Curatorial Verdict", value: "An abomination against non-lethal aristocratic arbitration" },
+      { label: "Artifact Status", value: "Imprisoned in the Tower of London security vault" }
     ]
   },
   {
-    id: "bifurcated-cylinder",
-    title: "The Treachery of the Bifurcated Foil",
-    subtitle: "The Moment of Exposure in the Mayfair Drawing Room",
+    id: "dual-wielding-split",
+    title: "The Scandal of the Bifurcated Dual-Shaft",
+    subtitle: "Lord Montgomery Caught Dual-Wielding Mini-Cylinders",
     category: "scandal",
     date: "1888",
-    medium: "Masterwork oil on canvas (4.2 MP Restored)",
-    dimensions: "172.0 × 96.0 cm",
-    accessionNo: "ACC. 1888.09.11",
-    provenance: "Mayfair Society Historical Archive",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/bifurcated_cylinder_scandal_1796193389907.jpg",
+    medium: "Academic oil on Belgian linen (4.2 MP Restored)",
+    dimensions: "178.0 × 98.0 cm",
+    accessionNo: "ACC. 1888.10.02",
+    provenance: "Bequest of the Hampshire Adjudication Board",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/dual_wielding_split_scandal_1796265170776.jpg",
     aspectRatio: "16 / 9",
-    curatorNote: "A masterpiece of dramatic tension capturing an unmitigated breach of sporting ethics. Mid-way through a polite indoor salon engagement, one duelist's primary yellow closed-cell cylinder split cleanly down the seam into two independent shafts—a structural impossibility under standard polymer physics. The umpire stares in horror while onlookers draw back in profound aristocratic shock.",
+    curatorNote: "An astonishing case of unauthorized polymer division. During an estate match in Hampshire, Lord Montgomery's primary yellow cylinder miraculously snapped in twain, producing two fully functional miniature buoyant foils which he immediately proceeded to dual-wield with beaming bravado. The seconds dropped their pocket watches in sheer bewilderment.",
     details: [
-      { label: "Perpetrator", value: "The Hon. Clarence Featherstone" },
-      { label: "Infraction", value: "Unauthorized longitudinal seam division (bifurcation)" },
-      { label: "Umpire", value: "Lord Chancellor Thaddeus Prout" },
-      { label: "Witnesses", value: "Over fifteen Mayfair peers and gentlewomen" },
-      { label: "Sanction", value: "Expulsion from the Hampshire Sporting Registry" }
+      { label: "Perpetrator", value: "Lord Montgomery Blair" },
+      { label: "Infraction", value: "Unsanctioned mid-bout division into dual mini-cylinders" },
+      { label: "Opponent's Reaction", value: "Utter confusion and lowering of guard" },
+      { label: "Ruling", value: "Disqualification under Article IX (Prohibition of Multi-Foil Multiplication)" },
+      { label: "Legacy", value: "Inspired the legendary 'Double-Handed Mayfair' maneuver" }
+    ]
+  },
+  {
+    id: "portrait-villain-sterling",
+    title: "Portrait of Lord Sterling in Disgrace",
+    subtitle: "Study of the Notorious Perpetrator of the Cane Infraction",
+    category: "portrait",
+    date: "1888",
+    medium: "Chiaroscuro oil portrait on canvas (4.3 MP Restored)",
+    dimensions: "84.0 × 112.5 cm",
+    accessionNo: "ACC. 1888.08.05",
+    provenance: "Gallery of Infamous Peers, Reform Club Basement",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_villain_sterling_1796265147517.jpg",
+    aspectRatio: "3 / 4",
+    curatorNote: "A chilling academic portrait of Lord Julian Sterling following his permanent expulsion from the Society. Clad in a velvet frock coat with a sardonic smirk, he conceals a suspicious yellow closed-cell cylinder behind his back. The painting serves as a perpetual cautionary reminder of the fragility of aristocratic honor.",
+    details: [
+      { label: "Subject", value: "Lord Julian Sterling (1850–1912)" },
+      { label: "Infraction", value: "Concealed solid oak heartwood rod (1888 Scandal)" },
+      { label: "Attire", value: "Maroon velvet frock coat with gold-brocade waistcoat" },
+      { label: "Current Status", value: "Residing permanently in Baden-Baden under an assumed name" },
+      { label: "Curator's Note", value: "Visitors are advised not to tap upon the canvas frame" }
+    ]
+  },
+  {
+    id: "portrait-grand-chancellor",
+    title: "The Grand Chancellor Thaddeus Prout",
+    subtitle: "Chief Arbiter of the High Court of Polyethylene Chivalry",
+    category: "portrait",
+    date: "1889",
+    medium: "Masterwork judicial oil portrait (4.3 MP Restored)",
+    dimensions: "85.0 × 115.0 cm",
+    accessionNo: "ACC. 1889.06.18",
+    provenance: "Supreme Court of Honour, Royal Society Chambers",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_grand_chancellor_1796265148597.jpg",
+    aspectRatio: "3 / 4",
+    curatorNote: "An imposing and uncorruptible likeness of Lord Chancellor Thaddeus Prout. Dressed in ermine-trimmed judicial robes and wearing the gold medallion of the Supreme Court of Honour, he rests his hand upon the leather-bound 1877 Code Duello. His piercing gaze brooked zero tolerance for hollow-core adulteration.",
+    details: [
+      { label: "Subject", value: "Lord Chancellor Thaddeus Prout (1821–1901)" },
+      { label: "Office", value: "Supreme Grand Arbiter of Buoyant Arbitrations" },
+      { label: "Attributes", value: "1877 Code Duello leather folio, ermine robes" },
+      { label: "Jurisprudence", value: "Author of the landmark 1888 Ruling on Gyroscopic Ballast" },
+      { label: "Legacy", value: "Established the absolute supremacy of acoustic thwack verification" }
+    ]
+  },
+  {
+    id: "portrait-foreign-attache",
+    title: "The Prussian Military Attaché",
+    subtitle: "Count von Hinden-Bismarck Inspecting British Buoyant Foils",
+    category: "portrait",
+    date: "1888",
+    medium: "Official state oil portrait (4.3 MP Restored)",
+    dimensions: "82.0 × 110.0 cm",
+    accessionNo: "ACC. 1888.11.20",
+    provenance: "Imperial Berlin Military Archives; on permanent loan",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_foreign_attache_1796265147578.jpg",
+    aspectRatio: "3 / 4",
+    curatorNote: "A fascinating depiction of international espionage and military curiosity. Dispatched directly by Chancellor Otto von Bismarck, Colonel von Hinden-Bismarck inspects a cyan polyethylene extrusion through his monocle in the Birmingham testing room. The Prussian General Staff sought eagerly to determine whether non-lethal marine buoyancy cylinders could be adapted for cavalry tactics.",
+    details: [
+      { label: "Subject", value: "Colonel von Hinden-Bismarck, Imperial Prussian Army" },
+      { label: "Mission", value: "Official State Assessment of British Flotation Technology" },
+      { label: "Attire", value: "Prussian Pickelhaube, dark blue tunic, Iron Cross" },
+      { label: "Conclusion", value: "Concluded that British polyethylene maneuvers were 'too civilised for Pomeranian hussars'" },
+      { label: "Artifact", value: "Cyan inspection cylinder bearing Prussian seal" }
+    ]
+  },
+  {
+    id: "factory-floor-assembly",
+    title: "The Vulcan Works Assembly Floor",
+    subtitle: "Steam Boilers and Polymer Extrusion in Birmingham",
+    category: "institution",
+    date: "1887",
+    medium: "Industrial oil painting on canvas (4.2 MP Restored)",
+    dimensions: "180.0 × 100.0 cm",
+    accessionNo: "ACC. 1887.10.15",
+    provenance: "Birmingham Industrial Heritage Trust",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/factory_floor_assembly_1796265149515.jpg",
+    aspectRatio: "16 / 9",
+    curatorNote: "A magnificent industrial panorama of the Vulcan Extruded Polymer Works. Towering iron steam boilers, glowing furnaces, and massive leather drive belts power the continuous extrusion of glowing polymer cylinders into cooling vats. Artisans in rolled sleeves ensure uniform density for every aristocratic duelist in the empire.",
+    details: [
+      { label: "Location", value: "Vulcan Works, Aston Road, Birmingham" },
+      { label: "Power Source", value: "Twin 150-horsepower Watt steam engines" },
+      { label: "Output", value: "1,200 linear yards of closed-cell cylinder per week" },
+      { label: "Safety Record", value: "Zero boiler explosions; immaculate union standards" },
+      { label: "Patronage", value: "Official Purveyor to the Royal Society of Polyethylene Duellists" }
+    ]
+  },
+  {
+    id: "factory-quality-testing",
+    title: "The Acoustic Quality Assurance Chamber",
+    subtitle: "Master Inspectors Testing Resonance and Caliber in Birmingham",
+    category: "institution",
+    date: "1888",
+    medium: "Industrial genre oil painting (4.2 MP Restored)",
+    dimensions: "175.0 × 98.0 cm",
+    accessionNo: "ACC. 1888.03.29",
+    provenance: "Birmingham Guild of Extruded Armorers Archive",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/factory_quality_testing_1796265149214.jpg",
+    aspectRatio: "16 / 9",
+    curatorNote: "Inside the hallowed testing chamber of the Vulcan Works, veteran inspectors verify every finished cylinder with silver ear-trumpets, vernier calipers, and heavy wooden mallets. No buoyant foil was permitted to leave Birmingham without yielding an immaculate 135Hz hollow thwack upon a calibrated felt target.",
+    details: [
+      { label: "Chief Inspector", value: "Master Artisans Cross & Prentiss" },
+      { label: "Instruments", value: "Silver acoustic ear-trumpets, vernier calipers, impact mallets" },
+      { label: "Standard", value: "Exact 135Hz resonant frequency on impact" },
+      { label: "Rejection Rate", value: "Fewer than 2% of cylinders failed acoustic audit" },
+      { label: "Destination", value: "Shipped in cedar crates to clubs across Mayfair and Hampshire" }
     ]
   },
   {
@@ -200,7 +284,7 @@ export const ARTWORKS: Artwork[] = [
     aspectRatio: "3 / 4",
     curatorNote: "A portrait of profound craftsmanship and dignity. Sir Ebenezer Cross, sporting spectacles and magnificent mutton-chops, sits beside his workshop cabinet holding a brass vernier caliper and a freshly turned cyan polyethylene rapier. His weathered leather apron and stern gaze reflect forty years dedicated to the honorable standardization of recreational flotation dueling.",
     details: [
-      { label: "Sitter", value: "Sir Ebenezer Cross (1828–1904), Master Armorer" },
+      { label: "Subject", value: "Sir Ebenezer Cross (1828–1904), Master Armorer" },
       { label: "Implement", value: "Calibrated 2.5-inch Shore-A cyan inspection cylinder" },
       { label: "Instruments", value: "Vernier brass calipers, horn-handled draw-knife" },
       { label: "Symbolism", value: "Precision over violence; science over barbarism" },
@@ -486,9 +570,9 @@ export const CODE_DUELLO_RULES: CodeRule[] = [
   },
   {
     article: "Article III",
-    title: "The Prohibition of Concealed Reinforcements",
-    rule: "Inserting iron rods, hickory shafts, cane switches, or lead weighting into the axial hollow core constitutes capital perfidy against the Society, punishable by immediate expulsion from all London clubs.",
-    curatorComment: "A vital safeguard, tragically disregarded by certain dishonorable peers during the 1888 Surrey scandals.",
+    title: "The Prohibition of Concealed Firearm Ordinances",
+    rule: "Inserting smoothbore flintlock pistols, percussion cap revolvers, or any ballistic mechanism into the axial core of a buoyant cylinder constitutes capital treason against the Society and immediate trial before the High Court of Chivalry.",
+    curatorComment: "Enacted after the horrifying 1889 Edinburgh flintlock incident. Violators face permanent exile from British soil.",
     isFollowedInformally: true
   },
   {
@@ -500,9 +584,72 @@ export const CODE_DUELLO_RULES: CodeRule[] = [
   },
   {
     article: "Article V",
-    title: "The Adjudication of the Acoustic Thwack",
-    rule: "A point is recognized solely when the impact of the polyethylene cylinder upon the opponent's waistcoat, sleeve, or silk topper yields a distinct, resonant hollow thwack audible to both appointed seconds.",
-    curatorComment: "Refined over decades of empirical acoustic testing in country house conservatories.",
+    title: "The Prohibition of Axial Lead Ballast",
+    rule: "Pouring lead shot, iron pellets, or metallic weights into the hollow core to augment impact momentum is strictly prohibited. Violators shall have their cylinders confiscated and publicly sawed in twain.",
+    curatorComment: "Enforced by appointed seconds equipped with calibrated acoustic scales.",
+    isFollowedInformally: true
+  },
+  {
+    article: "Article VI",
+    title: "The Prohibition of Pneumatic Telescopic Rigs",
+    rule: "Concealing internal rubber air-bulbs or spring-loaded extension mechanisms inside sleeves to lengthen the shaft mid-bout is deemed unutterably boorish and unworthy of an officer.",
+    curatorComment: "Prompted by Lord Featherstone's notorious pneumatic extension attempt at Brighton.",
+    isFollowedInformally: true
+  },
+  {
+    article: "Article VII",
+    title: "The Prohibition of Magnetized Cuffs & Steel Wires",
+    rule: "Weaving magnetized iron filings into sleeve cuffs or inserting flexible spring-steel spines to unnaturally guide parries is subject to immediate club expulsion.",
+    curatorComment: "Unmasked when magnetic cuffs attached themselves to conservatory radiators.",
+    isFollowedInformally: true
+  },
+  {
+    article: "Article VIII",
+    title: "The Prohibition of Paraffin 'Heavy Bonnets'",
+    rule: "Saturating the distal tip of the polyethylene cylinder in molten paraffin wax to increase striking mass violates the unadulterated flotation mandate.",
+    curatorComment: "Detected via mandatory pre-match vernier caliper and thermal inspection.",
+    isFollowedInformally: true
+  },
+  {
+    article: "Article IX",
+    title: "The Prohibition of Mid-Bout Cylinder Bifurcation",
+    rule: "Should a primary cylinder snap or split into two independent mini-cylinders, dual-wielding is strictly forbidden; the combatant must immediately request a replacement shaft from the umpire.",
+    curatorComment: "Established following Lord Montgomery's unauthorized dual-wielding exhibition of 1888.",
+    isFollowedInformally: true
+  },
+  {
+    article: "Article X",
+    title: "The Prohibition of Optical Refraction Tints",
+    rule: "Coating polyethylene shafts with chemical oils to refract light and render them invisible against morning mist constitutes visual perfidy.",
+    curatorComment: "Addressed after several gentlemen spent twenty minutes duelling phantom morning shadows.",
+    isFollowedInformally: true
+  },
+  {
+    article: "Article XI",
+    title: "The Prohibition of Clockwork Gyroscopes",
+    rule: "Mounting brass clockwork gyroscopes inside the grip to stabilize trajectory through coastal gales is categorized as mechanical overreach.",
+    curatorComment: "Quickly banned after a duelist's handle began ticking audibly during the 12-pace count.",
+    isFollowedInformally: true
+  },
+  {
+    article: "Article XII",
+    title: "The Prohibition of Chemical Softening Agents",
+    rule: "Applying ether or turpentine to an adversary's cylinder to induce premature drooping or limpness is an ungentlemanly outrage.",
+    curatorComment: "Resulted in the legendary mutual drooping incident of the 1888 Spring Handicap.",
+    isFollowedInformally: true
+  },
+  {
+    article: "Article XIII",
+    title: "The Prohibition of Shrubbery Ventriloquists",
+    rule: "Employing hidden vocal mimics or ventriloquists in adjacent hedges to fabricate false acoustic thwacks for missed swings is subject to criminal prosecution for fraud.",
+    curatorComment: "Unmasked when the concealed assistant suffered an untimely allergic sneeze.",
+    isFollowedInformally: true
+  },
+  {
+    article: "Article XIV",
+    title: "The Prohibition of Olfactory Disorientation Agents",
+    rule: "Impregnating polymer shafts with marsh gas or rancid badger pomade to overwhelm opponents' senses violates olfactory etiquette.",
+    curatorComment: "Condemned unanimously by the Mayfair Gentlemen's Hygiene Committee.",
     isFollowedInformally: true
   }
 ];
@@ -525,8 +672,57 @@ export const SPORT_HISTORY: SportHistory[] = [
     narrative: "Recognizing the explosive popularity of the pastime among peers of the realm, the 8th Marquess of Queensberry formally codified the official rules of engagement. Closed-cell polyethylene was selected over natural cork or rubber for its superior flexural memory and exquisite acoustic resonance upon silk top hats."
   },
   {
+    era: "1885 — The Great Hampshire Muffin Riot",
+    title: "The Disastrous Afternoon Tea Breach",
+    narrative: "During an exhibition match on the lawns of Highclere Castle, twelve distinguished peers became so engrossed in a fierce multi-round exchange of overhead cylinder blows that they completely neglected Article IV (The Afternoon Tea Armistice). Upon discovering that the crumpets had grown stone-cold and the Earl Grey had gone bitter, a gentlemanly riot ensued wherein over forty porcelain saucers were shattered in mutual recrimination. The incident prompted the Board to station armed pastry-guards at all subsequent matches."
+  },
+  {
+    era: "1887 — The St. Swithin's Day Fog Debacle",
+    title: "Duelling in Absolute Opacity",
+    narrative: "An official championship match held on the Thames embankment during the historic pea-souper fog of July 1887. Due to zero visibility, neither duelist realized their opponent had retired to the nearest tavern twenty minutes prior. Both gentlemen spent an hour fiercely thrashing a cast-iron lamppost and a bronze pillar-box, respectively, eventually shaking hands through their kidskin gloves and declaring each other's defense 'immovably stalwart'."
+  },
+  {
     era: "1888 — The Great Scandals & Armory Reform",
     title: "The Era of Treachery and Industrial Calipers",
-    narrative: "The golden age of the sport was severely tested by the infamous Sterling Cane Incident and the mysterious bifurcated foil scandal of Mayfair. In response, the Royal Society instituted rigorous vernier caliper inspections at all official meets, establishing the Birmingham Manufactory standards that endure to this day."
+    narrative: "The golden age of the sport was severely tested by the infamous Sterling Cane Incident, the pneumatic extension attempts, and the Mayfair bifurcated foil scandal. In response, the Royal Society instituted rigorous vernier caliper inspections and acoustic ear-trumpet audits at all official meets, establishing the Birmingham Manufactory standards that endure to this day."
+  }
+];
+
+export interface ModelOption {
+  modelName: string;
+  designation: string;
+  colorway: string;
+  description: string;
+  acousticProfile: string;
+}
+
+export const SPORT_MODELS: ModelOption[] = [
+  {
+    modelName: "The Mayfair Mk. I",
+    designation: "Standard Gentlemen's Courtyard Extrusion",
+    colorway: "Cerulean Blue & Canary Yellow",
+    description: "The quintessential competition model established by the 1877 charter. Features balanced buoyancy and precise 135Hz acoustic resonance.",
+    acousticProfile: "Crisp, resonant hollow thwack (135 Hz)"
+  },
+  {
+    modelName: "The Hampshire Heavy Duty",
+    designation: "Extended-Span Field Edition",
+    colorway: "Tangerine Orange & Royal Violet",
+    description: "Engineered specifically for blustery country house lawns and prolonged multi-round twilight engagements against stubborn adversaries.",
+    acousticProfile: "Deep, authoritative thud (110 Hz)"
+  },
+  {
+    modelName: "The Regent Tonalist",
+    designation: "Nocturnal Westminster Edition",
+    colorway: "Matte Charcoal & Primrose Yellow",
+    description: "Treated with a matte light-absorbing polymer skin designed for evening gaslight duels on wet London bridges.",
+    acousticProfile: "Muffled, damp acoustic dampening for urban discretion"
+  },
+  {
+    modelName: "The Ambassador Gold-Trim",
+    designation: "Grand Exhibition Championship Foil",
+    colorway: "Crimson Red with 24k Gold Leaf Trim",
+    description: "Reserved exclusively for inter-club championship matches and state visits by foreign military attachés. Unmistakable prestige.",
+    acousticProfile: "Brilliant aristocratic chime and deep resonance"
   }
 ];

@@ -1,6 +1,7 @@
 /**
  * Web Audio API synthesizer for Victorian polyethylene dueling soundscapes.
- * Crafted with rich acoustic resonance, referee horns, applause, and parry clashes.
+ * Crafted with rich acoustic resonance, referee horns, applause, parry clashes,
+ * teacup clinks, archive paper rustle, gravel footsteps, and steam whistles.
  */
 
 let audioCtx: AudioContext | null = null;
@@ -289,4 +290,139 @@ export function playParryClash() {
 
   playFoamThwack();
   setTimeout(() => playFoamThwack(), 80);
+}
+
+/**
+ * 1. Delicate Porcelain Teacup Clink
+ */
+export function playTeacupClink() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(2450, now);
+  osc.frequency.exponentialRampToValueAtTime(1800, now + 0.3);
+
+  gain.gain.setValueAtTime(0.2, now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(now);
+  osc.stop(now + 0.38);
+}
+
+/**
+ * 2. Archival Paper Rustle
+ */
+export function playArchivePaperRustle() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const duration = 0.25;
+  const bufferSize = Math.floor(ctx.sampleRate * duration);
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.08));
+  }
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "highpass";
+  filter.frequency.value = 2500;
+
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.3, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  noise.start(now);
+  noise.stop(now + duration + 0.02);
+}
+
+/**
+ * 3. Muffled Footsteps on Gravel
+ */
+export function playGravelFootsteps() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const playStep = (delay: number) => {
+    const now = ctx.currentTime + delay;
+    const bufferSize = Math.floor(ctx.sampleRate * 0.12);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.03));
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 450;
+    filter.Q.value = 1.0;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.4, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    noise.start(now);
+    noise.stop(now + 0.14);
+  };
+
+  playStep(0);
+  playStep(0.25);
+  playStep(0.5);
+}
+
+/**
+ * 4. Victorian Steam Engine Whistle
+ */
+export function playSteamWhistle() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const osc1 = ctx.createOscillator();
+  const osc2 = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc1.type = "sine";
+  osc2.type = "sine";
+
+  osc1.frequency.setValueAtTime(580, now);
+  osc2.frequency.setValueAtTime(870, now); // Harmonic fifth
+
+  gain.gain.setValueAtTime(0.01, now);
+  gain.gain.linearRampToValueAtTime(0.3, now + 0.1);
+  gain.gain.setValueAtTime(0.3, now + 0.5);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+
+  osc1.connect(gain);
+  osc2.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc1.start(now);
+  osc2.start(now);
+  osc1.stop(now + 0.85);
+  osc2.stop(now + 0.85);
 }
