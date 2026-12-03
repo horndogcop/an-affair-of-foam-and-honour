@@ -1,4 +1,14 @@
-import { Scale, Landmark, ShieldCheck } from "lucide-react";
+import {
+  Scale,
+  Landmark,
+  ShieldCheck,
+  Stamp,
+  ScrollText,
+  Coffee,
+  Gavel,
+  BookMarked,
+  Compass,
+} from "lucide-react";
 import { InstitutionalSection, InstitutionalCardItem } from "./InstitutionalSection";
 
 const GOVERNANCE_ITEMS: InstitutionalCardItem[] = [
@@ -20,16 +30,160 @@ const GOVERNANCE_ITEMS: InstitutionalCardItem[] = [
     body: "Appointed inspectors maintain roving stations at all county cricket grounds and country house lawns, equipped with brass vernier calipers and tuning forks to verify 135Hz resonance prior to every engagement.",
     footer: "INSPECTION STANDARD: Shore-A Flotation Grade",
   },
+  {
+    icon: Stamp,
+    heading: "The Admiralty Buoyancy Commission",
+    body: "Established jointly with the Royal Navy Hydrographic Office at Portsmouth, this commission certifies closed-cell flotation displacement in saltwater troughs so coastal engagements remain unsinkable during gale-force squalls.",
+    footer: "SEAL: Crown & Anchor Polymer Stamp",
+  },
+  {
+    icon: ScrollText,
+    heading: "The Provincial Chapter Houses",
+    body: "Regional sub-committees in Hampshire, Yorkshire, Edinburgh, and Bath maintain local rolls of accredited seconds, arbitrate croquet-boundary disputes, and forward disgraced cylinders to London for public bisection.",
+    footer: "CHARTERED CHAPTERS: 14 County Lodges",
+  },
+  {
+    icon: Coffee,
+    heading: "The Armed Pastry & Armistice Guard",
+    body: "Instituted in the wake of the 1885 Hampshire Muffin Riot, uniformed stewards armed with brass dinner-gongs enforce the 4:00 PM tea cessation and safeguard cucumber sandwiches from stray overhead ripostes.",
+    footer: "MANDATE: Article IV Refreshment Security",
+  },
+  {
+    icon: Gavel,
+    heading: "The Guild of Accredited Seconds",
+    body: "No duel may commence without two licensed seconds certified in pace-counting, handkerchief dropping, and acoustic thwack verification. Seconds are personally liable for inspecting their principal's hollow core prior to salute.",
+    footer: "QUALIFICATION: 12 Supervised Lawn Bouts",
+  },
+  {
+    icon: BookMarked,
+    heading: "The Office of the King-of-Foils",
+    body: "Modeled upon the College of Arms, the King-of-Foils registers approved cylinder colorways, records official thwack tallies in the Peerage Ledger, and formally strips disgraced cheaters of their ribbon privileges.",
+    footer: "ARCHIVE: St. James's Palace Muniment Room",
+  },
+  {
+    icon: Compass,
+    heading: "The Colonial & Garrison Tribunal",
+    body: "Oversees buoyant arbitration across British India, Malta, and Gibraltar, issuing special tropical wax-free polymer dispensations so cylinders neither soften in monsoon humidity nor warp aboard troopships.",
+    footer: "REGULATION: Imperial Tropics Ordinance 1888",
+  },
+];
+
+const PROVINCIAL_LODGES = [
+  {
+    lodge: "Hampshire Founding Chapter",
+    seat: "Blackwood Manor Pavilion",
+    warden: "4th Earl of Hampshire",
+    specialty: "Dawn Lawn Arbitration & Croquet Boundaries",
+  },
+  {
+    lodge: "Westminster & St. James's",
+    seat: "The Carlton Club Library",
+    warden: "Lord Chancellor Thaddeus Prout",
+    specialty: "High Court Appeals & Public Sawings",
+  },
+  {
+    lodge: "Midlands Industrial Chapter",
+    seat: "Vulcan Works Proving Hall, Birmingham",
+    warden: "Sir Ebenezer Cross",
+    specialty: "135Hz Acoustic Calibration & Caliper Audits",
+  },
+  {
+    lodge: "North Riding & Yorkshire",
+    seat: "Stourton Manor Stone Terrace",
+    warden: "Col. Thomas Sterling",
+    specialty: "Sub-Zero Winter Overcoat Engagements",
+  },
 ];
 
 export function GovernanceSection() {
   return (
-    <InstitutionalSection
-      eyebrowLeft="Constitutional Authority"
-      eyebrowRight="Supreme Arbitrament"
-      title="Governance & The High Court of Chivalry"
-      subtitle="Maintaining absolute rectitude and prosecuting polymer perfidy throughout the British Empire."
-      items={GOVERNANCE_ITEMS}
-    />
+    <div>
+      <InstitutionalSection
+        eyebrowLeft="Constitutional Authority"
+        eyebrowRight="Supreme Arbitrament"
+        title="Governance & The High Court of Chivalry"
+        subtitle="Maintaining absolute rectitude and prosecuting polymer perfidy throughout the British Empire."
+        items={GOVERNANCE_ITEMS}
+      />
+
+      {/* Chartered Lodges & Statutory Penalties */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 -mt-8 space-y-6">
+        {/* Chartered Provincial Lodges Table */}
+        <div className="bg-[#181512] border border-[#2e2820] p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#26201a]">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-widest text-[#c5a059]">
+                Royal Charter Roll · Est. 1877
+              </div>
+              <h3 className="text-lg font-serif text-[#f3ece0] font-medium mt-0.5">
+                Principal Chartered Lodges &amp; Proving Grounds
+              </h3>
+            </div>
+            <span className="text-xs font-serif italic text-[#a89d8d]">
+              Inspected quarterly by roving Admiralty &amp; Society wardens
+            </span>
+          </div>
+
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs font-sans">
+              <thead>
+                <tr className="border-b border-[#26201a] text-[10px] uppercase tracking-wider text-[#786b59]">
+                  <th className="py-2 pr-4 font-semibold">Chapter Lodge</th>
+                  <th className="py-2 pr-4 font-semibold">Official Seat</th>
+                  <th className="py-2 pr-4 font-semibold">Presiding Warden</th>
+                  <th className="py-2 font-semibold">Jurisdictional Specialty</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#221d17]">
+                {PROVINCIAL_LODGES.map((row) => (
+                  <tr key={row.lodge} className="hover:bg-[#1d1915] transition-colors">
+                    <td className="py-2.5 pr-4 font-serif text-[#f3ece0] font-medium whitespace-nowrap">
+                      {row.lodge}
+                    </td>
+                    <td className="py-2.5 pr-4 text-[#c5baa7] font-serif whitespace-nowrap">
+                      {row.seat}
+                    </td>
+                    <td className="py-2.5 pr-4 font-mono text-[11px] text-[#c5a059] whitespace-nowrap">
+                      {row.warden}
+                    </td>
+                    <td className="py-2.5 text-[#a89d8d] font-serif">{row.specialty}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Statutory Penalties Ledger */}
+        <div className="bg-[#141210] border border-[#2e2820] p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs font-sans">
+          <div>
+            <div className="uppercase tracking-wider text-[#c5a059] font-semibold mb-1">
+              Tier I · Minor Solecism
+            </div>
+            <p className="font-serif text-[#a89d8d] leading-relaxed">
+              Failure to salute prior to the twelve-pace turn or dropping a silk stovepipe hat onto the turf. Penalty: mandatory round of Earl Grey poured for the opposing seconds.
+            </p>
+          </div>
+
+          <div className="md:border-x md:border-[#26201a] md:px-6">
+            <div className="uppercase tracking-wider text-[#c5a059] font-semibold mb-1">
+              Tier II · Polymer Adulteration
+            </div>
+            <p className="font-serif text-[#a89d8d] leading-relaxed">
+              Paraffin tip-dipping, pneumatic cuff-bulbs, or shrubbery ventriloquism. Penalty: public sawing of the offending cylinder in twain and six months' suspension from club lawns.
+            </p>
+          </div>
+
+          <div>
+            <div className="uppercase tracking-wider text-[#c5a059] font-semibold mb-1">
+              Tier III · High Polymer Treason
+            </div>
+            <p className="font-serif text-[#a89d8d] leading-relaxed">
+              Concealed oak walking canes, lead core ballast, or axial flintlocks. Penalty: permanent erasure from the Peerage Duelling Rolls and banishment to continental spa towns.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
