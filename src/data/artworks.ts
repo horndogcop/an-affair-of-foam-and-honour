@@ -172,14 +172,14 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "165.0 × 92.0 cm",
     accessionNo: "ACC. 1888.10.19",
     provenance: "National Gallery of Satire",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/invisible_oil_scandal_1796265974800.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/invisible_oil_noodle_1796329213345.jpg",
     aspectRatio: "16 / 9",
-    curatorNote: "Two gentlemen coat their polyethylene cylinders in optical refraction chemical oils to render them invisible against morning mist, leading to twenty minutes of furious swinging at empty air.",
+    curatorNote: "A combatant coats his full-length polyethylene cylinder in optical refraction chemical oil to render it nearly invisible against morning mist, leaving his opponent swinging a regulation canary-yellow foil through empty air.",
     details: [
-      { label: "Perpetrators", value: "Count Phantomov & Sir Arthur Finch" },
-      { label: "Infraction", value: "Chemical oil refraction rendering shafts invisible" },
+      { label: "Perpetrator", value: "Count Phantomov (facing Sir Arthur Finch)" },
+      { label: "Infraction", value: "Chemical oil refraction rendering his full-length shaft transparent" },
       { label: "Ruling", value: "Violated Article X (Prohibition of Optical Refraction Tints)" },
-      { label: "Curatorial Verdict", value: "An embarrassing display of spectral absurdity" }
+      { label: "Curatorial Verdict", value: "A calculated breach of visual clarity on the field of honour" }
     ]
   },
   {
