@@ -422,3 +422,61 @@ export function playSteamWhistle(delay = 0) {
   osc1.stop(now + 0.85);
   osc2.stop(now + 0.85);
 }
+
+/**
+ * Bound leather folio page turn: soft vellum lift, paper sweep, and gentle page settle.
+ * Shared by the Carlton Club Muniment Library and Dr. Preece's Field Manual.
+ */
+export function playBookPageTurn(delay = 0) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime + delay;
+
+  // Stage 1: Heavy rag-paper page lift & sweep
+  const sweepDur = 0.22;
+  const sweepLen = Math.floor(ctx.sampleRate * sweepDur);
+  const sweepBuf = ctx.createBuffer(1, sweepLen, ctx.sampleRate);
+  const sweepData = sweepBuf.getChannelData(0);
+  for (let i = 0; i < sweepLen; i++) {
+    const t = i / ctx.sampleRate;
+    const env = Math.sin((t / sweepDur) * Math.PI);
+    sweepData[i] = (Math.random() * 2 - 1) * env;
+  }
+
+  const sweepSrc = ctx.createBufferSource();
+  sweepSrc.buffer = sweepBuf;
+
+  const sweepFilter = ctx.createBiquadFilter();
+  sweepFilter.type = "bandpass";
+  sweepFilter.frequency.setValueAtTime(1100, now);
+  sweepFilter.frequency.exponentialRampToValueAtTime(2400, now + 0.12);
+  sweepFilter.frequency.exponentialRampToValueAtTime(1350, now + sweepDur);
+  sweepFilter.Q.value = 1.6;
+
+  const sweepGain = ctx.createGain();
+  sweepGain.gain.setValueAtTime(0.01, now);
+  sweepGain.gain.linearRampToValueAtTime(0.26, now + 0.08);
+  sweepGain.gain.exponentialRampToValueAtTime(0.001, now + sweepDur);
+
+  sweepSrc.connect(sweepFilter);
+  sweepFilter.connect(sweepGain);
+  sweepGain.connect(ctx.destination);
+  sweepSrc.start(now);
+  sweepSrc.stop(now + sweepDur + 0.02);
+
+  // Stage 2: Gentle vellum settle & bound spine thump
+  const settleOsc = ctx.createOscillator();
+  const settleGain = ctx.createGain();
+  settleOsc.type = "triangle";
+  settleOsc.frequency.setValueAtTime(115, now + 0.16);
+  settleOsc.frequency.exponentialRampToValueAtTime(52, now + 0.26);
+  settleGain.gain.setValueAtTime(0.16, now + 0.16);
+  settleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+
+  settleOsc.connect(settleGain);
+  settleGain.connect(ctx.destination);
+  settleOsc.start(now + 0.16);
+  settleOsc.stop(now + 0.28);
+}
+

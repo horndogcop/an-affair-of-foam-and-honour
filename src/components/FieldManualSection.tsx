@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FIELD_MANUAL_CHAPTERS, ManualChapter } from "../data/fieldManual";
-import { playArchivePaperRustle, playTeacupClink } from "../utils/audio";
+import { playBookPageTurn, playTeacupClink } from "../utils/audio";
 import { Stethoscope, Coffee, BookOpenCheck } from "lucide-react";
 
 export function FieldManualSection() {
@@ -11,10 +11,9 @@ export function FieldManualSection() {
 
   const handleSelectChapter = (chapter: ManualChapter) => {
     setActiveId(chapter.id);
+    playBookPageTurn(0);
     if (chapter.id === "tea-armistice") {
-      playTeacupClink(0);
-    } else {
-      playArchivePaperRustle(0);
+      playTeacupClink(0.2);
     }
   };
 

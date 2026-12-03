@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { LIBRARY_BOOKS, SocietyBook } from "../data/libraryBooks";
-import { playArchivePaperRustle } from "../utils/audio";
+import { playBookPageTurn } from "../utils/audio";
 import { BookOpen, Bookmark, Feather } from "lucide-react";
 
 export function LibraryShelfSection() {
@@ -10,7 +10,7 @@ export function LibraryShelfSection() {
     LIBRARY_BOOKS.find((b) => b.id === selectedId) || LIBRARY_BOOKS[0];
 
   const handleSelectBook = (book: SocietyBook) => {
-    playArchivePaperRustle(0);
+    playBookPageTurn(0);
     setSelectedId(book.id);
   };
 
