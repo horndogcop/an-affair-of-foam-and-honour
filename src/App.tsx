@@ -9,6 +9,7 @@ import { CuratorDossier } from "./components/CuratorDossier";
 import { GovernanceSection } from "./components/GovernanceSection";
 import { ForeignInterestSection } from "./components/ForeignInterestSection";
 import { PressClippingsGallery } from "./components/PressClippingsGallery";
+import { RollOfInfamySection } from "./components/RollOfInfamySection";
 import { MailOrderSection } from "./components/MailOrderSection";
 import { CartelGenerator } from "./components/CartelGenerator";
 import { LightboxModal } from "./components/LightboxModal";
@@ -77,6 +78,9 @@ export default function App() {
 
         {/* Archival Periodicals & Press Clippings */}
         <PressClippingsGallery />
+
+        {/* The Gazetted Roll of Infamy */}
+        <RollOfInfamySection />
 
         {/* Mail-Ordering Requisition Department */}
         <CartelGenerator />

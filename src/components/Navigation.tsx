@@ -82,6 +82,12 @@ export function Navigation({
           >
             Press Archive
           </a>
+          <a
+            href="#roll-of-infamy"
+            className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
+          >
+            Roll of Infamy
+          </a>
         </nav>
 
         {/* Zone 3: Primary action + Mobile Menu Trigger */}
@@ -160,6 +166,13 @@ export function Navigation({
             className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
           >
             Press Archive
+          </a>
+          <a
+            href="#roll-of-infamy"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
+          >
+            Roll of Infamy
           </a>
         </nav>
       )}
