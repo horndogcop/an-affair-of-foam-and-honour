@@ -49,7 +49,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "185.0 × 102.0 cm",
     accessionNo: "ACC. 1889.08.14",
     provenance: "Surrendered to the High Court of Polyethylene Chivalry, London",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/hidden_pistol_scandal_1796265962358.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/concealed_flintlock_noodle_1796327149099.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "The gravest and most horrifying breach of protocol in the history of flotation combat. In a dimly lit Edinburgh courtyard, a duelist's cyan cylinder hinged open mid-bout to reveal a loaded 18th-century flintlock dueling pistol concealed within the axial core. Presiding seconds are captured drawing their steel blades in absolute societal revulsion.",
     details: [
@@ -91,7 +91,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "168.0 × 94.5 cm",
     accessionNo: "ACC. 1888.07.19",
     provenance: "Surrendered under judicial decree to the Royal Court of Chivalry",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/cane_cheater_scandal_1796265962542.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/concealed_cane_noodle_1796327148550.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "During a foggy morning encounter in Surrey, Lord Sterling's yellow closed-cell cylinder ruptured mid-thrust, laying bare a solid weighted English oak walking cane concealed within the hollow core. The opposing duelist stands in breathless horror.",
     details: [
@@ -112,7 +112,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "175.0 × 96.0 cm",
     accessionNo: "ACC. 1888.09.11",
     provenance: "Brighton Adjudication Archives",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/pneumatic_extension_scandal_1796265963206.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/pneumatic_telescoping_noodle_1796327148207.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "A brazen attempt to lengthen a buoyant cylinder mid-bout using hidden pneumatic rubber air-bulbs concealed within sleeve cuffs. The umpire is captured raising his silk handkerchief in stern censure.",
     details: [
@@ -192,7 +192,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "172.0 × 95.0 cm",
     accessionNo: "ACC. 1889.07.03",
     provenance: "Supreme Court of Honour Archives",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/clockwork_gyroscope_scandal_1796265974346.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/clockwork_gyroscope_noodle_1796327146001.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "A duelist freezes in absolute embarrassment as his polyethylene cylinder handle begins ticking loudly due to a concealed brass clockwork gyroscope mounted inside to stabilize trajectory through coastal gales.",
     details: [
@@ -212,7 +212,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "160.0 × 90.0 cm",
     accessionNo: "ACC. 1888.08.12",
     provenance: "Hampshire Historical Society",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/chemical_softening_scandal_1796265974759.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/turpentine_limp_noodle_1796327146650.jpg",
     aspectRatio: "16 / 9",
     curatorNote: "A humorous duelling mishap where a gentleman's polyethylene cylinder droops limply downward mid-match after exposure to illicit turpentine applied by an overzealous rival.",
     details: [
@@ -350,19 +350,19 @@ export const ARTWORKS: Artwork[] = [
   {
     id: "noodle-cheater",
     title: "The Disgrace of Lord Sterling",
-    subtitle: "The Infamous Concealed Cane Scandal of 1888",
+    subtitle: "The Infamous Concealed Metal Rod Scandal of 1888",
     category: "scandal",
     date: "1888",
     medium: "Academic oil on linen (4.2 MP Restored)",
     dimensions: "168.0 × 94.5 cm",
     accessionNo: "ACC. 1888.07.19",
     provenance: "Surrendered under judicial decree to the Royal Court of Chivalry",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/noodle_cheater_duel_1796192291190.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/noodle_metal_rod_scandal_1796327144846.jpg",
     aspectRatio: "16 / 9",
-    curatorNote: "The most scandalous confrontation in Victorian dueling history. During a foggy morning encounter in Surrey, Lord Sterling's yellow closed-cell cylinder ruptured mid-thrust, laying bare a solid weighted English oak walking cane concealed within the hollow core. The opposing duelist stands in breathless horror, while the seconds drop their gold pocket watches in utter disbelief.",
+    curatorNote: "The most scandalous confrontation in Victorian dueling history. During a foggy morning encounter in Surrey, Lord Sterling's yellow closed-cell cylinder ruptured mid-thrust, laying bare a solid forged steel rod concealed within the hollow core. The opposing duelist stands in breathless horror, while the seconds drop their gold pocket watches in utter disbelief.",
     details: [
       { label: "Disgraced Party", value: "Lord Julian Sterling (expelled from Carlton & Reform Clubs)" },
-      { label: "Infraction", value: "Concealed 36-inch solid oak heartwood rod within closed-cell foam" },
+      { label: "Infraction", value: "Concealed 36-inch forged steel rod within closed-cell foam" },
       { label: "Challenger", value: "Baron Christopher Woodhouse (uninjured but deeply affronted)" },
       { label: "Seconds' Reaction", value: "Audible gasps; two pocket watches smashed on gravel" },
       { label: "Official Penalty", value: "Lifelong prohibition from recreational water sports and tea salons" }
