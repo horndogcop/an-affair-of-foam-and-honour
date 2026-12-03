@@ -49,9 +49,9 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "185.0 × 102.0 cm",
     accessionNo: "ACC. 1889.08.14",
     provenance: "Surrendered to the High Court of Polyethylene Chivalry, London",
-    imageUrl: "/src/assets/images/hidden_pistol_scandal_1796265172531.jpg",
+    imageUrl: "/src/assets/images/hidden_pistol_scandal_1796265962358.jpg",
     aspectRatio: "16 / 9",
-    curatorNote: "The gravest and most horrifying breach of protocol in the history of flotation combat. In a dimly lit Edinburgh courtyard, a duelist's cyan cylinder hinged open mid-bout to reveal a loaded 18th-century flintlock dueling pistol concealed within the axial core. Presiding seconds are captured drawing their steel blades in absolute societal revulsion, while the disgraced perpetrator stands frozen in unmitigated exposure.",
+    curatorNote: "The gravest and most horrifying breach of protocol in the history of flotation combat. In a dimly lit Edinburgh courtyard, a duelist's cyan cylinder hinged open mid-bout to reveal a loaded 18th-century flintlock dueling pistol concealed within the axial core. Presiding seconds are captured drawing their steel blades in absolute societal revulsion.",
     details: [
       { label: "Perpetrator", value: "The Hon. Alistair Vane (instantly struck from all rolls)" },
       { label: "Infraction", value: "Concealed smoothbore flintlock pistol within hollow polymer shaft" },
@@ -61,7 +61,7 @@ export const ARTWORKS: Artwork[] = [
     ]
   },
   {
-    id: "dual-wielding-split",
+    id: "dual-wielding-scandal",
     title: "The Scandal of the Bifurcated Dual-Shaft",
     subtitle: "Lord Montgomery Caught Dual-Wielding Mini-Cylinders",
     category: "scandal",
@@ -70,15 +70,176 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "178.0 × 98.0 cm",
     accessionNo: "ACC. 1888.10.02",
     provenance: "Bequest of the Hampshire Adjudication Board",
-    imageUrl: "/src/assets/images/dual_wielding_split_scandal_1796265170776.jpg",
+    imageUrl: "/src/assets/images/dual_wielding_scandal_1796265962635.jpg",
     aspectRatio: "16 / 9",
-    curatorNote: "An astonishing case of unauthorized polymer division. During an estate match in Hampshire, Lord Montgomery's primary yellow cylinder miraculously snapped in twain, producing two fully functional miniature buoyant foils which he immediately proceeded to dual-wield with beaming bravado. The seconds dropped their pocket watches in sheer bewilderment.",
+    curatorNote: "An astonishing case of unauthorized polymer division. During an estate match in Hampshire, Lord Montgomery's primary yellow cylinder miraculously snapped in twain, producing two fully functional miniature buoyant foils which he immediately proceeded to dual-wield with beaming bravado.",
     details: [
       { label: "Perpetrator", value: "Lord Montgomery Blair" },
       { label: "Infraction", value: "Unsanctioned mid-bout division into dual mini-cylinders" },
       { label: "Opponent's Reaction", value: "Utter confusion and lowering of guard" },
       { label: "Ruling", value: "Disqualification under Article IX (Prohibition of Multi-Foil Multiplication)" },
       { label: "Legacy", value: "Inspired the legendary 'Double-Handed Mayfair' maneuver" }
+    ]
+  },
+  {
+    id: "cane-cheater-scandal",
+    title: "The Infamous Concealed Cane Scandal",
+    subtitle: "Lord Sterling's Ruptured Cylinder Exposed",
+    category: "scandal",
+    date: "1888",
+    medium: "Academic oil on linen (4.2 MP Restored)",
+    dimensions: "168.0 × 94.5 cm",
+    accessionNo: "ACC. 1888.07.19",
+    provenance: "Surrendered under judicial decree to the Royal Court of Chivalry",
+    imageUrl: "/src/assets/images/cane_cheater_scandal_1796265962542.jpg",
+    aspectRatio: "16 / 9",
+    curatorNote: "During a foggy morning encounter in Surrey, Lord Sterling's yellow closed-cell cylinder ruptured mid-thrust, laying bare a solid weighted English oak walking cane concealed within the hollow core. The opposing duelist stands in breathless horror.",
+    details: [
+      { label: "Disgraced Party", value: "Lord Julian Sterling (expelled from Carlton & Reform Clubs)" },
+      { label: "Infraction", value: "Concealed 36-inch solid oak heartwood rod within closed-cell foam" },
+      { label: "Challenger", value: "Baron Christopher Woodhouse (uninjured but deeply affronted)" },
+      { label: "Seconds' Reaction", value: "Audible gasps; two pocket watches smashed on gravel" },
+      { label: "Official Penalty", value: "Lifelong prohibition from recreational water sports and tea salons" }
+    ]
+  },
+  {
+    id: "pneumatic-extension-scandal",
+    title: "The Pneumatic Telescopic Rigs Infraction",
+    subtitle: "Lord Featherstone's Unauthorized Rubber Air-Bulb",
+    category: "scandal",
+    date: "1888",
+    medium: "Academic oil on canvas (4.2 MP Restored)",
+    dimensions: "175.0 × 96.0 cm",
+    accessionNo: "ACC. 1888.09.11",
+    provenance: "Brighton Adjudication Archives",
+    imageUrl: "/src/assets/images/pneumatic_extension_scandal_1796265963206.jpg",
+    aspectRatio: "16 / 9",
+    curatorNote: "A brazen attempt to lengthen a buoyant cylinder mid-bout using hidden pneumatic rubber air-bulbs concealed within sleeve cuffs. The umpire is captured raising his silk handkerchief in stern censure.",
+    details: [
+      { label: "Perpetrator", value: "Lord Featherstone" },
+      { label: "Infraction", value: "Concealed pneumatic rubber air-bulb extension mechanism" },
+      { label: "Ruling", value: "Condemned under Article VI (Prohibition of Pneumatic Telescopic Rigs)" },
+      { label: "Penalty", value: "Forfeiture of match and surrender of pneumatic pump" }
+    ]
+  },
+  {
+    id: "magnetic-cuff-scandal",
+    title: "The Magnetized Cuffs & Steel Wires Outrage",
+    subtitle: "Baron von Sleight Bound to the Iron Gate",
+    category: "scandal",
+    date: "1889",
+    medium: "Masterwork oil on canvas (4.2 MP Restored)",
+    dimensions: "180.0 × 98.0 cm",
+    accessionNo: "ACC. 1889.03.22",
+    provenance: "Mayfair Conservatory Security Vault",
+    imageUrl: "/src/assets/images/magnetic_cuff_scandal_1796265963368.jpg",
+    aspectRatio: "16 / 9",
+    curatorNote: "An unforgettable incident where a duelist's sleeve cuffs, woven with magnetized iron filings and flexible steel spines, snapped firmly onto a cast-iron garden fence mid-parry, exposing his entire apparatus to amused onlookers.",
+    details: [
+      { label: "Perpetrator", value: "Baron von Sleight" },
+      { label: "Infraction", value: "Magnetized iron filings in sleeve cuffs and spring-steel spine" },
+      { label: "Ruling", value: "Violated Article VII; immediate club expulsion" },
+      { label: "Curatorial Remark", value: "Extricated after two hours with the aid of a blacksmith" }
+    ]
+  },
+  {
+    id: "paraffin-wax-scandal",
+    title: "The Paraffin 'Heavy Bonnets' Violation",
+    subtitle: "Armorer Inspecting Saturated Tip at Birmingham",
+    category: "scandal",
+    date: "1888",
+    medium: "Industrial oil painting (4.2 MP Restored)",
+    dimensions: "170.0 × 95.0 cm",
+    accessionNo: "ACC. 1888.05.30",
+    provenance: "Birmingham Guild of Armorers",
+    imageUrl: "/src/assets/images/paraffin_wax_scandal_1796265972964.jpg",
+    aspectRatio: "16 / 9",
+    curatorNote: "Master armorer inspecting a duelist's polyethylene cylinder tip saturated in illicit molten paraffin wax to increase impact mass. The judicial lantern illuminates the hardened polymer crust.",
+    details: [
+      { label: "Perpetrator", value: "Sir Reginald Waxham" },
+      { label: "Infraction", value: "Molten paraffin wax saturation on distal tip ('Heavy Bonnet')" },
+      { label: "Ruling", value: "Violated Article VIII (Prohibition of Heavy Bonnets)" },
+      { label: "Penalty", value: "Public confiscation and melting down of offending cylinder" }
+    ]
+  },
+  {
+    id: "invisible-oil-scandal",
+    title: "The Optical Refraction Transparency Debacle",
+    subtitle: "Duelling Phantom Shadows in the Morning Mist",
+    category: "scandal",
+    date: "1888",
+    medium: "Tonalist oil on canvas (4.2 MP Restored)",
+    dimensions: "165.0 × 92.0 cm",
+    accessionNo: "ACC. 1888.10.19",
+    provenance: "National Gallery of Satire",
+    imageUrl: "/src/assets/images/invisible_oil_scandal_1796265974800.jpg",
+    aspectRatio: "16 / 9",
+    curatorNote: "Two gentlemen coat their polyethylene cylinders in optical refraction chemical oils to render them invisible against morning mist, leading to twenty minutes of furious swinging at empty air.",
+    details: [
+      { label: "Perpetrators", value: "Count Phantomov & Sir Arthur Finch" },
+      { label: "Infraction", value: "Chemical oil refraction rendering shafts invisible" },
+      { label: "Ruling", value: "Violated Article X (Prohibition of Optical Refraction Tints)" },
+      { label: "Curatorial Verdict", value: "An embarrassing display of spectral absurdity" }
+    ]
+  },
+  {
+    id: "clockwork-gyroscope-scandal",
+    title: "The Clockwork Gyroscope Tick Scandal",
+    subtitle: "Discovery of Brass Cogs Within the Grip",
+    category: "scandal",
+    date: "1889",
+    medium: "Academic oil on linen (4.2 MP Restored)",
+    dimensions: "172.0 × 95.0 cm",
+    accessionNo: "ACC. 1889.07.03",
+    provenance: "Supreme Court of Honour Archives",
+    imageUrl: "/src/assets/images/clockwork_gyroscope_scandal_1796265974346.jpg",
+    aspectRatio: "16 / 9",
+    curatorNote: "A duelist freezes in absolute embarrassment as his polyethylene cylinder handle begins ticking loudly due to a concealed brass clockwork gyroscope mounted inside to stabilize trajectory through coastal gales.",
+    details: [
+      { label: "Perpetrator", value: "Professor Gyro Gear" },
+      { label: "Infraction", value: "Concealed brass clockwork gyroscope inside grip" },
+      { label: "Ruling", value: "Violated Article XI (Prohibition of Clockwork Gyroscopes)" },
+      { label: "Penalty", value: "Suspension of academic fellowship" }
+    ]
+  },
+  {
+    id: "chemical-softening-scandal",
+    title: "The Chemical Turpentine Limpness Incident",
+    subtitle: "The Premature Drooping of the Cyan Foil",
+    category: "scandal",
+    date: "1888",
+    medium: "Academic oil on canvas (4.2 MP Restored)",
+    dimensions: "160.0 × 90.0 cm",
+    accessionNo: "ACC. 1888.08.12",
+    provenance: "Hampshire Historical Society",
+    imageUrl: "/src/assets/images/chemical_softening_scandal_1796265974759.jpg",
+    aspectRatio: "16 / 9",
+    curatorNote: "A humorous duelling mishap where a gentleman's polyethylene cylinder droops limply downward mid-match after exposure to illicit turpentine applied by an overzealous rival.",
+    details: [
+      { label: "Perpetrator", value: "Sir Softwood & Adversary" },
+      { label: "Infraction", value: "Application of chemical turpentine to induce limpness" },
+      { label: "Ruling", value: "Violated Article XII (Prohibition of Chemical Softening Agents)" },
+      { label: "Curatorial Verdict", value: "Source of endless amusement among society wits" }
+    ]
+  },
+  {
+    id: "shrubbery-ventriloquist-scandal",
+    title: "The Shrubbery Ventriloquist Fraud",
+    subtitle: "Discovery of the Hidden Sound-Maker in the Topiary",
+    category: "scandal",
+    date: "1889",
+    medium: "Academic oil on canvas (4.2 MP Restored)",
+    dimensions: "175.0 × 98.0 cm",
+    accessionNo: "ACC. 1889.09.15",
+    provenance: "Highclere Castle Archival Trust",
+    imageUrl: "/src/assets/images/shrubbery_ventriloquist_scandal_1796265974392.jpg",
+    aspectRatio: "16 / 9",
+    curatorNote: "A hidden gentleman assistant is discovered crouching inside a clipped topiary garden hedge, frantically making fake acoustic thwack sound effects with a wooden ratchet for missed swings.",
+    details: [
+      { label: "Perpetrator", value: "Lord Alistair's Hired Mimic" },
+      { label: "Infraction", value: "Employing hidden vocal mimics in hedges for false acoustic thwacks" },
+      { label: "Ruling", value: "Violated Article XIII (Prohibition of Shrubbery Ventriloquists)" },
+      { label: "Penalty", value: "Arrest for acoustic fraud and public ridicule" }
     ]
   },
   {
