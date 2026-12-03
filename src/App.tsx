@@ -87,7 +87,7 @@ export default function App() {
         {/* Royal Society Publications & Monographs */}
         <LibraryShelfSection />
 
-        {/* Mail-Ordering Requisition Department */}
+        {/* Duel Cartel & Challenge Dispatch Department */}
         <CartelGenerator />
 
         {/* Mail-Ordering Requisition Department */}
