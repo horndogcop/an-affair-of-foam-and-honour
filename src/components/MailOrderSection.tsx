@@ -17,7 +17,7 @@ export function MailOrderSection() {
   };
 
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#2e2820]">
+    <section id="mail-order" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#2e2820]">
       <div className="text-center max-w-3xl mx-auto mb-12">
         <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-[#a89d8d] font-sans mb-2">
           <span>Army &amp; Navy Co-operative Society</span>

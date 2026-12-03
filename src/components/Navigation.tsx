@@ -2,24 +2,13 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
 interface NavigationProps {
-  onOpenCodeDuello: () => void;
-  onOpenDossier: () => void;
-  onTestStrokes: () => void;
   onOpenLightbox: () => void;
 }
 
 export function Navigation({
-  onOpenCodeDuello,
-  onOpenDossier,
-  onTestStrokes,
   onOpenLightbox,
 }: NavigationProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const handleMobileAction = (action: () => void) => {
-    setMobileMenuOpen(false);
-    action();
-  };
 
   return (
     <header className="sticky top-0 z-40 bg-[#161412]/95 backdrop-blur-md border-b border-[#2e2820]">
@@ -35,7 +24,7 @@ export function Navigation({
         {/* Zone 2: Horizontally scrollable nav on tablet/desktop without expanding header */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden sm:flex flex-1 min-w-0 items-center justify-start lg:justify-center gap-5 md:gap-7 text-xs md:text-sm font-sans text-[#a89d8d] overflow-x-auto no-scrollbar py-1"
+          className="hidden sm:flex flex-1 min-w-0 items-center justify-start lg:justify-center gap-4 md:gap-6 text-xs md:text-sm font-sans text-[#a89d8d] overflow-x-auto no-scrollbar py-1"
         >
           <a
             href="#masterwork"
@@ -49,32 +38,35 @@ export function Navigation({
           >
             Gallery Studies
           </a>
-          <button
-            type="button"
-            onClick={onOpenCodeDuello}
-            className="hover:text-[#e8dfcf] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            Code Duello 1887
-          </button>
-          <button
-            type="button"
-            onClick={onOpenDossier}
-            className="hover:text-[#e8dfcf] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            Accession Dossier
-          </button>
-          <button
-            type="button"
-            onClick={onTestStrokes}
-            className="hover:text-[#e8dfcf] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            Stroke Tester
-          </button>
           <a
-            href="#cartel-builder"
+            href="#models"
             className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
           >
-            Issue Cartel
+            Arsenal Models
+          </a>
+          <a
+            href="#simulator"
+            className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
+          >
+            Stroke Tester
+          </a>
+          <a
+            href="#code-duello"
+            className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
+          >
+            Code Duello 1887
+          </a>
+          <a
+            href="#governance"
+            className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
+          >
+            High Court
+          </a>
+          <a
+            href="#foreign-interest"
+            className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
+          >
+            Foreign Attachés
           </a>
           <a
             href="#press-clippings"
@@ -99,6 +91,18 @@ export function Navigation({
             className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
           >
             Library
+          </a>
+          <a
+            href="#cartel-builder"
+            className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
+          >
+            Issue Cartel
+          </a>
+          <a
+            href="#mail-order"
+            className="hover:text-[#e8dfcf] transition-colors whitespace-nowrap shrink-0"
+          >
+            Postal Requisitions
           </a>
         </nav>
 
@@ -128,7 +132,7 @@ export function Navigation({
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="sm:hidden bg-[#161412] border-b border-[#2e2820] px-4 py-3 flex flex-col gap-1 text-sm font-sans text-[#d6cbbc] animate-fadeIn"
+          className="sm:hidden bg-[#161412] border-b border-[#2e2820] px-4 py-3 flex flex-col gap-1 text-sm font-sans text-[#d6cbbc] animate-fadeIn max-h-[80vh] overflow-y-auto"
         >
           <a
             href="#masterwork"
@@ -144,33 +148,40 @@ export function Navigation({
           >
             Gallery Studies
           </a>
-          <button
-            type="button"
-            onClick={() => handleMobileAction(onOpenCodeDuello)}
-            className="py-2 px-2 text-left hover:bg-[#25211c] rounded-xs transition-colors cursor-pointer"
-          >
-            Code Duello 1887
-          </button>
-          <button
-            type="button"
-            onClick={() => handleMobileAction(onOpenDossier)}
-            className="py-2 px-2 text-left hover:bg-[#25211c] rounded-xs transition-colors cursor-pointer"
-          >
-            Accession Dossier
-          </button>
-          <button
-            type="button"
-            onClick={() => handleMobileAction(onTestStrokes)}
-            className="py-2 px-2 text-left hover:bg-[#25211c] rounded-xs transition-colors cursor-pointer"
-          >
-            Stroke Tester
-          </button>
           <a
-            href="#cartel-builder"
+            href="#models"
             onClick={() => setMobileMenuOpen(false)}
             className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
           >
-            Issue Cartel
+            Arsenal Models
+          </a>
+          <a
+            href="#simulator"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
+          >
+            Stroke Tester
+          </a>
+          <a
+            href="#code-duello"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
+          >
+            Code Duello 1887
+          </a>
+          <a
+            href="#governance"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
+          >
+            High Court Governance
+          </a>
+          <a
+            href="#foreign-interest"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
+          >
+            Foreign Attachés
           </a>
           <a
             href="#press-clippings"
@@ -198,7 +209,21 @@ export function Navigation({
             onClick={() => setMobileMenuOpen(false)}
             className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
           >
-            Library
+            Muniment Library
+          </a>
+          <a
+            href="#cartel-builder"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
+          >
+            Issue Cartel
+          </a>
+          <a
+            href="#mail-order"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 px-2 hover:bg-[#25211c] rounded-xs transition-colors"
+          >
+            Postal Requisitions
           </a>
         </nav>
       )}

@@ -129,7 +129,7 @@ const PROVINCIAL_LODGES = [
 
 export function GovernanceSection() {
   return (
-    <div>
+    <div id="governance">
       <InstitutionalSection
         eyebrowLeft="Constitutional Authority"
         eyebrowRight="Supreme Arbitrament"

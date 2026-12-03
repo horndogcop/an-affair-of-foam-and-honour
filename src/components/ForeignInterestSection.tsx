@@ -49,7 +49,7 @@ const FOREIGN_ITEMS: InstitutionalCardItem[] = [
 
 export function ForeignInterestSection() {
   return (
-    <div>
+    <div id="foreign-interest">
       <InstitutionalSection
         eyebrowLeft="Global Diplomacy"
         eyebrowRight="Imperial Observations"

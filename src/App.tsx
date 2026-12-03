@@ -36,9 +36,6 @@ export default function App() {
     <div className="min-h-screen min-w-[360px] bg-[#121110] text-[#e8e4dc] font-sans flex flex-col selection:bg-[#c5a059]/30 selection:text-white overflow-x-clip">
       {/* 3-Zone Compliant Navigation Header */}
       <Navigation
-        onOpenCodeDuello={() => scrollToSection("code-duello")}
-        onOpenDossier={() => scrollToSection("accession-record")}
-        onTestStrokes={() => scrollToSection("simulator")}
         onOpenLightbox={() => setLightboxArtwork(activeArtwork)}
       />
 
