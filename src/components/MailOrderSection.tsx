@@ -1,13 +1,32 @@
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import { SPORT_MODELS, ModelOption } from "../data/models";
 import { playTeacupClink, playSteamWhistle } from "../utils/audio";
-import { ShoppingBag, CheckCircle2 } from "lucide-react";
+import { ShoppingBag, CheckCircle2, Award } from "lucide-react";
 
 export function MailOrderSection() {
   const [orderedModel, setOrderedModel] = useState<ModelOption>(SPORT_MODELS[0]);
   const [quantity, setQuantity] = useState<number>(2);
   const [includeSpareHats, setIncludeSpareHats] = useState<boolean>(true);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [fromCartel, setFromCartel] = useState<boolean>(false);
+
+  useEffect(() => {
+    const handleRequisitionEvent = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      if (customEvent.detail) {
+        const found = SPORT_MODELS.find((m) => m.modelName === customEvent.detail);
+        if (found) {
+          setOrderedModel(found);
+          setFromCartel(true);
+          setIsSubmitted(false);
+        }
+      }
+    };
+    window.addEventListener("select-requisition-model", handleRequisitionEvent);
+    return () => {
+      window.removeEventListener("select-requisition-model", handleRequisitionEvent);
+    };
+  }, []);
 
   const handleOrder = (e: FormEvent) => {
     e.preventDefault();
@@ -33,6 +52,24 @@ export function MailOrderSection() {
       </div>
 
       <div className="max-w-2xl mx-auto bg-[#181512] border border-[#2e2820] p-6 sm:p-8">
+        {fromCartel && (
+          <div className="mb-6 p-3 bg-[#241d13] border border-[#c5a059]/40 rounded-xs flex items-center justify-between text-xs font-serif text-[#f3ece0]">
+            <div className="flex items-center gap-2.5">
+              <Award className="w-4 h-4 text-[#c5a059] shrink-0" />
+              <span>
+                Armament pre-selected according to Cartel of Challenge:{" "}
+                <strong className="text-[#c5a059]">{orderedModel.modelName}</strong>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setFromCartel(false)}
+              className="text-[#a89d8d] hover:text-[#f3ece0] text-[11px] underline cursor-pointer ml-2 shrink-0"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
         {isSubmitted ? (
           <div className="text-center py-10 space-y-4 animate-fadeIn">
             <CheckCircle2 className="w-12 h-12 text-[#c5a059] mx-auto" />
@@ -60,7 +97,10 @@ export function MailOrderSection() {
                 value={orderedModel.modelName}
                 onChange={(e) => {
                   const found = SPORT_MODELS.find((m) => m.modelName === e.target.value);
-                  if (found) setOrderedModel(found);
+                  if (found) {
+                    setOrderedModel(found);
+                    setFromCartel(false);
+                  }
                 }}
                 className="w-full bg-[#141210] border border-[#383127] text-[#f3ece0] p-3 rounded-xs font-serif text-sm focus:border-[#c5a059] outline-none"
               >

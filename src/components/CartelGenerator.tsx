@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SPORT_MODELS } from "../data/models";
 import { playArchivePaperRustle, playGentlemanSaluteTap } from "../utils/audio";
-import { Feather, Download, Sparkles, Check } from "lucide-react";
+import { Feather, Download, Sparkles, Check, ShoppingBag } from "lucide-react";
 
 const GRIEVANCES = [
   "Disputed Croquet Hoop Clearance",
@@ -495,6 +495,21 @@ export function CartelGenerator() {
               </>
             )}
           </button>
+
+          <a
+            href="#mail-order"
+            onClick={() => {
+              window.dispatchEvent(
+                new CustomEvent("select-requisition-model", {
+                  detail: selectedModel.modelName,
+                })
+              );
+            }}
+            className="w-full py-2.5 bg-[#141210] hover:bg-[#1f1b16] border border-[#383127] hover:border-[#c5a059] text-[#c5a059] font-sans font-semibold text-xs uppercase tracking-wider rounded-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" />
+            <span>Requisition {selectedModel.modelName} via Mail</span>
+          </a>
         </div>
 
         <div className="lg:col-span-7">
@@ -554,6 +569,23 @@ export function CartelGenerator() {
                 </div>
               </div>
             </div>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-serif text-[#a89d8d] px-2">
+            <span>Prescribed Armament: <strong className="text-[#f3ece0]">{selectedModel.modelName}</strong> ({selectedModel.colorway})</span>
+            <a
+              href="#mail-order"
+              onClick={() => {
+                window.dispatchEvent(
+                  new CustomEvent("select-requisition-model", {
+                    detail: selectedModel.modelName,
+                  })
+                );
+              }}
+              className="text-[#c5a059] hover:underline flex items-center gap-1 font-sans text-[11px] uppercase tracking-wider"
+            >
+              <span>Requisition in Postal Dept.</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </div>
       </div>
