@@ -252,7 +252,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "84.0 × 112.5 cm",
     accessionNo: "ACC. 1888.08.05",
     provenance: "Gallery of Infamous Peers, Reform Club Basement",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_villain_sterling_1796265147517.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_villain_sterling_frameless.jpg",
     aspectRatio: "3 / 4",
     curatorNote: "A chilling academic portrait of Lord Julian Sterling following his permanent expulsion from the Society. Clad in a velvet frock coat with a sardonic smirk, he conceals a suspicious yellow closed-cell cylinder behind his back. The painting serves as a perpetual cautionary reminder of the fragility of aristocratic honor.",
     details: [
@@ -273,7 +273,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "85.0 × 115.0 cm",
     accessionNo: "ACC. 1889.06.18",
     provenance: "Supreme Court of Honour, Royal Society Chambers",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_grand_chancellor_1796265148597.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_grand_chancellor_frameless.jpg",
     aspectRatio: "3 / 4",
     curatorNote: "An imposing and uncorruptible likeness of Lord Chancellor Thaddeus Prout. Dressed in ermine-trimmed judicial robes and wearing the gold medallion of the Supreme Court of Honour, he rests his hand upon the leather-bound 1877 Code Duello. His piercing gaze brooked zero tolerance for hollow-core adulteration.",
     details: [
@@ -294,7 +294,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "82.0 × 110.0 cm",
     accessionNo: "ACC. 1888.11.20",
     provenance: "Imperial Berlin Military Archives; on permanent loan",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_foreign_attache_1796265147578.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_foreign_attache_frameless.jpg",
     aspectRatio: "3 / 4",
     curatorNote: "A fascinating depiction of international espionage and military curiosity. Dispatched directly by Chancellor Otto von Bismarck, Colonel von Hinden-Bismarck inspects a cyan polyethylene extrusion through his monocle in the Birmingham testing room. The Prussian General Staff sought eagerly to determine whether non-lethal marine buoyancy cylinders could be adapted for cavalry tactics.",
     details: [
@@ -441,7 +441,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "84.0 × 112.5 cm",
     accessionNo: "ACC. 1889.09.28",
     provenance: "Guild of Extruded Armorers, London",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_master_armorer_1796192294143.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_master_armorer_frameless.jpg",
     aspectRatio: "3 / 4",
     curatorNote: "A portrait of profound craftsmanship and dignity. Sir Ebenezer Cross, sporting spectacles and magnificent mutton-chops, sits beside his workshop cabinet holding a brass vernier caliper and a freshly turned cyan polyethylene rapier. His weathered leather apron and stern gaze reflect forty years dedicated to the honorable standardization of recreational flotation dueling.",
     details: [
@@ -462,7 +462,7 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "82.5 × 110.0 cm",
     accessionNo: "ACC. 1889.10.12",
     provenance: "Estate of the Dowager Countess of Southampton",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_champion_lady_1796192294334.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/portrait_champion_lady_frameless.jpg",
     aspectRatio: "3 / 4",
     curatorNote: "An arresting portrait of aristocratic athletic elegance. Lady Genevieve Vance, dressed in a military-frogged emerald velvet riding habit and netted pillbox hat, holds a vibrant hot-pink closed-cell cylinder poised in flawless en garde salute. Revered as the undefeated champion of the Southern Counties, she was renowned for her rapid-fire counter-riposte.",
     details: [
