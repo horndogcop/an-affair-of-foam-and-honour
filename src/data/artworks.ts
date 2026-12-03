@@ -91,12 +91,12 @@ export const ARTWORKS: Artwork[] = [
     dimensions: "168.0 × 94.5 cm",
     accessionNo: "ACC. 1888.06.28",
     provenance: "Surrendered under judicial decree to the Royal Court of Chivalry",
-    imageUrl: import.meta.env.BASE_URL + "src/assets/images/concealed_cane_noodle_1796327148550.jpg",
+    imageUrl: import.meta.env.BASE_URL + "src/assets/images/concealed_cane_scandal_1796331410084.jpg",
     aspectRatio: "16 / 9",
-    curatorNote: "During a formal pre-bout inspection in the Carlton Club library, Sir Marmaduke Ashworth's yellow closed-cell cylinder was split open upon the baize desk, laying bare a solid weighted English oak walking cane with a brass crook concealed within the hollow core. Senior committee stewards look on in breathless horror.",
+    curatorNote: "During a formal pre-bout inspection in the Carlton Club library, Sir Marmaduke Ashworth's yellow closed-cell cylinder was split open lengthwise upon the baize desk, laying bare a solid weighted English oak walking cane shaft concealed within the hollow core. Senior committee stewards look on in breathless horror.",
     details: [
       { label: "Disgraced Party", value: "Sir Marmaduke Ashworth (expelled from Carlton & Reform Clubs)" },
-      { label: "Infraction", value: "Concealed 36-inch solid oak heartwood cane within closed-cell foam" },
+      { label: "Infraction", value: "Concealed 36-inch solid oak heartwood cane shaft within closed-cell foam" },
       { label: "Inspecting Committee", value: "The Carlton Club Stewards of the Acoustic Caliper" },
       { label: "Setting", value: "The Members' Reading Room, Pall Mall, London" },
       { label: "Official Penalty", value: "Public bisection of the offending shaft and lifelong club banishment" }

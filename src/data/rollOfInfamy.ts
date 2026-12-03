@@ -35,7 +35,7 @@ export const ROLL_OF_INFAMY: DisgracedVillain[] = [
     dateStruckOff: "29 June 1888",
     articleViolated: "Article V (Axial Core Adulteration & Metallic Ballast)",
     transgression:
-      "Split open a regulation canary-yellow cylinder during a pre-bout library inspection to expose a weighted solid English oak walking cane with a carved brass crook.",
+      "Split open a regulation canary-yellow cylinder during a pre-bout library inspection to expose a weighted solid English oak walking cane shaft with no handle.",
     sentence:
       "Immediate expulsion from the Carlton and Reform Clubs; forfeiture of all family silverware heraldry.",
     currentWhereabouts:
