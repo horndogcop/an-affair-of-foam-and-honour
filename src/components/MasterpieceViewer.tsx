@@ -268,7 +268,7 @@ export function MasterpieceViewer({
             if (!isLoupeActive) onOpenLightbox();
           }}
           className={`relative overflow-hidden rounded-xs shadow-[0_20px_60px_rgba(0,0,0,0.85)] max-w-[1140px] w-full bg-[#0e0c0a] ${
-            isLoupeActive ? "cursor-crosshair touch-none" : "cursor-pointer"
+            isLoupeActive ? "cursor-crosshair" : "cursor-pointer"
           }`}
         >
           <div className="relative canvas-patina overflow-hidden">
