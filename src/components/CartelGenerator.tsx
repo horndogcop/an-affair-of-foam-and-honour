@@ -56,7 +56,8 @@ function formatVictorianDateTime(isoValue: string, variant: number): string {
   const [hStr, minStr] = (timePart || "06:00").split(":");
 
   const year = parseInt(yStr, 10) || 1887;
-  const month = MONTHS[(parseInt(mStr, 10) || 10) - 1] || "October";
+  const monthIndex = (parseInt(mStr, 10) || 10) - 1;
+  const month = MONTHS[Math.max(0, Math.min(11, monthIndex))] || "October";
   const day = toOrdinal(parseInt(dStr, 10) || 14);
   let hour24 = parseInt(hStr, 10);
   if (Number.isNaN(hour24)) hour24 = 6;
@@ -424,9 +425,9 @@ export function CartelGenerator() {
                       if (num > 31) return;
                       setDayInput(digits);
                       if (num >= 1) {
-                        const [y, m, dayAndTime] = dateTime.split("-");
-                        const timePart = dayAndTime.slice(2);
-                        setDateTime(`${y}-${m}-${String(num).padStart(2, "0")}${timePart}`);
+                        const [y, m] = dateTime.split("-");
+                        const timePart = dateTime.includes("T") ? dateTime.split("T")[1] : "06:00";
+                        setDateTime(`${y}-${m}-${String(num).padStart(2, "0")}T${timePart}`);
                         setPhraseVariant((prev) => (prev + 1) % 4);
                       }
                     } else {
