@@ -81,7 +81,10 @@ export function MailOrderSection() {
             </p>
             <button
               type="button"
-              onClick={() => setIsSubmitted(false)}
+              onClick={() => {
+                setIsSubmitted(false);
+                setFromCartel(false);
+              }}
               className="mt-4 px-5 py-2 bg-[#c5a059] text-[#1c1917] font-sans text-xs font-semibold rounded-xs cursor-pointer hover:bg-[#d6b26d] transition-colors"
             >
               Place Another Requisition
