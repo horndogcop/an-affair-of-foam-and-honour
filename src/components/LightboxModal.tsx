@@ -9,12 +9,20 @@ interface LightboxModalProps {
 
 export function LightboxModal({ artwork, onClose }: LightboxModalProps) {
   useEffect(() => {
+    if (!artwork) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [artwork, onClose]);
 
   if (!artwork) return null;
 
